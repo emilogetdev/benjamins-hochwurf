@@ -6,111 +6,49 @@
 <title>Benjamins Hochwerf-Simulator</title>
 <meta name="description" content="Wirf Gegenstände so hoch wie möglich, fange sie wieder und upgrade Benjamin!">
 <style>
-:root{
-  --bg:#101827;--panel:#1b2940;--panel2:#243650;--blue:#36a9ff;--gold:#ffd45a;
-  --text:#f4f7ff;--muted:#a9bad1;--green:#3ecf8e;--orange:#ff8a4c;
-}
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--blue:#36a9ff;--gold:#ffd45a;--text:#f4f7ff;--muted:#a9bad1;--green:#3ecf8e;--orange:#ff8a4c}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:linear-gradient(180deg,#7cc9f2 0,#b8e7ff 36%,#5b8db0 37%,#31506d 100%);
-  color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;
-  min-height:100vh;overflow-x:hidden;
-}
+body{margin:0;background:linear-gradient(180deg,#7cc9f2 0,#b8e7ff 36%,#5b8db0 37%,#31506d 100%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit;border:0;cursor:pointer;color:inherit}
 .app{max-width:1100px;margin:auto;padding:16px}
-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;margin-bottom:12px
-}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 h1{font-size:clamp(21px,4vw,34px);margin:0;text-shadow:0 3px 0 #14243a}
 .subtitle{color:var(--muted);font-size:13px;margin-top:3px}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{
-  background:linear-gradient(#fff,#e3f0fa);color:#21384d;
-  border:2px solid #fff;border-radius:9px;padding:9px 13px;
-  box-shadow:0 4px 0 #7895ad;font-weight:900
-}
+.stat{background:linear-gradient(#fff,#e3f0fa);color:#21384d;border:2px solid #fff;border-radius:9px;padding:9px 13px;box-shadow:0 4px 0 #7895ad;font-weight:900}
 .stat span{color:#aa6400}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
-.gamePanel,.sidePanel{
-  background:linear-gradient(180deg,#f8fbff,#dceaf5);color:#24364a;
-  border:3px solid #fff;border-radius:12px;
-  box-shadow:0 7px 0 #7895ad,0 15px 28px #17314b55;overflow:hidden
-}
-.gameTop{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 15px;border-bottom:2px solid #c6d9e8;gap:8px;background:#edf6ff
-}
-.pill{
-  border-radius:999px;background:#e5f5ff;color:#145477;
-  border:1px solid #9ccbe3;padding:8px 14px;letter-spacing:.02em;
-  box-shadow:0 2px 4px #2b668522;font-size:12px;font-weight:900
-}
+.gamePanel,.sidePanel{background:linear-gradient(180deg,#f8fbff,#dceaf5);color:#24364a;border:3px solid #fff;border-radius:12px;box-shadow:0 7px 0 #7895ad,0 15px 28px #17314b55;overflow:hidden}
+.gameTop{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:2px solid #c6d9e8;gap:8px;background:#edf6ff}
+.pill{border-radius:999px;background:#e5f5ff;color:#145477;border:1px solid #9ccbe3;padding:8px 14px;letter-spacing:.02em;box-shadow:0 2px 4px #2b668522;font-size:12px;font-weight:900}
 canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd8f3;touch-action:manipulation}
-.controls{
-  padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;
-  align-items:center;background:#d7e8f5
-}
+.controls{padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#d7e8f5}
 .powerWrap{min-width:0}
 .powerLabel{display:flex;justify-content:space-between;font-size:12px;color:#35536b;margin-bottom:6px}
 .powerTrack{height:13px;background:#091525;border-radius:20px;overflow:hidden;border:1px solid #54708b}
-.powerFill{
-  height:100%;width:0;
-  background:linear-gradient(90deg,#4de08c,#f4d84e,#ff8055);
-  border-radius:20px;transition:width .04s
-}
-.action{
-  background:linear-gradient(#49baff,#1681d1);padding:13px 22px;border-radius:13px;
-  font-weight:900;box-shadow:0 4px 0 #07518a;min-width:145px
-}
+.powerFill{height:100%;width:0;background:linear-gradient(90deg,#4de08c,#f4d84e,#ff8055);border-radius:20px;transition:width .04s}
+.action{background:linear-gradient(#49baff,#1681d1);padding:13px 22px;border-radius:13px;font-weight:900;box-shadow:0 4px 0 #07518a;min-width:145px}
 .action:active{transform:translateY(3px);box-shadow:0 1px 0 #07518a}
 .action:disabled{opacity:.5}
 .hint{color:#48657c;font-size:12px;grid-column:1/-1;margin-top:-4px}
 .sidePanel{padding:14px;max-height:min(92vh,720px);overflow:auto}
 .sidePanel h2{font-size:17px;margin:0 0 10px;color:#21384d}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tab{
-  flex:1;padding:8px 6px;border-radius:8px;font-size:12px;font-weight:800;
-  background:#c9dcea;color:#2a4a63
-}
+.tab{flex:1;padding:8px 6px;border-radius:8px;font-size:12px;font-weight:800;background:#c9dcea;color:#2a4a63}
 .tab.active{background:linear-gradient(#49baff,#1681d1);color:#fff;box-shadow:0 3px 0 #08649b}
-.itemCard,.upCard{
-  background:linear-gradient(#fff,#e7f2fa);border:2px solid #c5d9e8;
-  border-radius:9px;padding:11px;margin-bottom:9px;box-shadow:0 3px 0 #b1c8da
-}
+.itemCard,.upCard{background:linear-gradient(#fff,#e7f2fa);border:2px solid #c5d9e8;border-radius:9px;padding:11px;margin-bottom:9px;box-shadow:0 3px 0 #b1c8da}
 .itemRow,.upRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .itemName,.upName{font-weight:800}
 .small{font-size:11px;color:#607b92;margin-top:3px}
-.buy,.upBuy{
-  background:linear-gradient(#50c8ff,#168bd0);padding:8px 11px;border-radius:7px;
-  font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #08649b
-}
-.buy.owned,.upBuy.maxed{
-  background:linear-gradient(#59d69b,#1b9a67);color:#fff;box-shadow:0 3px 0 #13734c
-}
+.buy,.upBuy{background:linear-gradient(#50c8ff,#168bd0);padding:8px 11px;border-radius:7px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #08649b}
+.buy.owned,.upBuy.maxed{background:linear-gradient(#59d69b,#1b9a67);color:#fff;box-shadow:0 3px 0 #13734c}
 .buy:disabled,.upBuy:disabled{opacity:.5;cursor:default}
-.levelBar{
-  height:6px;background:#d0e0ec;border-radius:99px;overflow:hidden;margin-top:6px
-}
+.levelBar{height:6px;background:#d0e0ec;border-radius:99px;overflow:hidden;margin-top:6px}
 .levelFill{height:100%;background:linear-gradient(90deg,#49baff,#ffd45a);border-radius:99px}
-.toast{
-  position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);
-  background:#142a40;border:2px solid #80b9d8;border-radius:999px;
-  padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;z-index:10;
-  font-weight:800;box-shadow:0 8px 24px #10263866;text-align:center;max-width:90vw
-}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#142a40;border:2px solid #80b9d8;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;z-index:10;font-weight:800;box-shadow:0 8px 24px #10263866;text-align:center;max-width:90vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.intro{
-  position:fixed;inset:0;
-  background:radial-gradient(circle at 50% 35%,#375c7c,#101a2b 70%);
-  display:flex;align-items:center;justify-content:center;z-index:20;padding:18px
-}
-.introBox{
-  width:min(760px,100%);text-align:center;background:#192b42;
-  border:1px solid #58738f;border-radius:22px;padding:18px;
-  box-shadow:0 12px 0 #091321,0 25px 60px #0008
-}
+.intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#375c7c,#101a2b 70%);display:flex;align-items:center;justify-content:center;z-index:20;padding:18px}
+.introBox{width:min(760px,100%);text-align:center;background:#192b42;border:1px solid #58738f;border-radius:22px;padding:18px;box-shadow:0 12px 0 #091321,0 25px 60px #0008}
 .introBox h2{margin:4px 0 5px;font-size:clamp(22px,5vw,36px)}
 .introBox p{color:#c0d0e3;margin:0 0 12px}
 .intro canvas{width:100%;max-height:320px;aspect-ratio:800/320;border-radius:14px;background:#78bfe6}
@@ -118,15 +56,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 .secondary{background:#344a65;padding:12px 18px;border-radius:12px;font-weight:800}
 .footer{text-align:center;color:#8298b2;font-size:11px;margin:16px 0}
 button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
-@media(max-width:760px){
-  .layout{grid-template-columns:1fr}
-  .sidePanel{display:block;max-height:none}
-  .controls{grid-template-columns:1fr}
-  .action{width:100%}
-  .hint{grid-column:auto}
-  .stats{width:100%}
-  .stat{flex:1;text-align:center}
-}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidePanel{display:block;max-height:none}.controls{grid-template-columns:1fr}.action{width:100%}.hint{grid-column:auto}.stats{width:100%}.stat{flex:1;text-align:center}}
 </style>
 </head>
 <body>
