@@ -6,7 +6,7 @@
 <title>Benjamins Hochwerf-Simulator</title>
 <meta name="description" content="Wirf Gegenstände so hoch wie möglich, fange sie wieder und upgrade Benjamin!">
 <style>
-:root{--bg:#101827;--panel:#1b2940;--panel2:#243650;--blue:#36a9ff;--gold:#ffd45a;--text:#f4f7ff;--muted:#a9bad1;--green:#3ecf8e;--orange:#ff8a4c}
+:root{--bg:#101827;--blue:#36a9ff;--gold:#ffd45a;--text:#f4f7ff;--muted:#a9bad1}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,#7cc9f2 0,#b8e7ff 36%,#5b8db0 37%,#31506d 100%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit;border:0;cursor:pointer;color:inherit}
@@ -20,7 +20,7 @@ h1{font-size:clamp(21px,4vw,34px);margin:0;text-shadow:0 3px 0 #14243a}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
 .gamePanel,.sidePanel{background:linear-gradient(180deg,#f8fbff,#dceaf5);color:#24364a;border:3px solid #fff;border-radius:12px;box-shadow:0 7px 0 #7895ad,0 15px 28px #17314b55;overflow:hidden}
 .gameTop{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:2px solid #c6d9e8;gap:8px;background:#edf6ff}
-.pill{border-radius:999px;background:#e5f5ff;color:#145477;border:1px solid #9ccbe3;padding:8px 14px;letter-spacing:.02em;box-shadow:0 2px 4px #2b668522;font-size:12px;font-weight:900}
+.pill{border-radius:999px;background:#e5f5ff;color:#145477;border:1px solid #9ccbe3;padding:8px 14px;font-size:12px;font-weight:900}
 canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd8f3;touch-action:manipulation}
 .controls{padding:14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:#d7e8f5}
 .powerWrap{min-width:0}
@@ -29,7 +29,6 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 .powerFill{height:100%;width:0;background:linear-gradient(90deg,#4de08c,#f4d84e,#ff8055);border-radius:20px;transition:width .04s}
 .action{background:linear-gradient(#49baff,#1681d1);padding:13px 22px;border-radius:13px;font-weight:900;box-shadow:0 4px 0 #07518a;min-width:145px}
 .action:active{transform:translateY(3px);box-shadow:0 1px 0 #07518a}
-.action:disabled{opacity:.5}
 .hint{color:#48657c;font-size:12px;grid-column:1/-1;margin-top:-4px}
 .sidePanel{padding:14px;max-height:min(92vh,720px);overflow:auto}
 .sidePanel h2{font-size:17px;margin:0 0 10px;color:#21384d}
@@ -42,10 +41,9 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 .small{font-size:11px;color:#607b92;margin-top:3px}
 .buy,.upBuy{background:linear-gradient(#50c8ff,#168bd0);padding:8px 11px;border-radius:7px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #08649b}
 .buy.owned,.upBuy.maxed{background:linear-gradient(#59d69b,#1b9a67);color:#fff;box-shadow:0 3px 0 #13734c}
-.buy:disabled,.upBuy:disabled{opacity:.5;cursor:default}
 .levelBar{height:6px;background:#d0e0ec;border-radius:99px;overflow:hidden;margin-top:6px}
 .levelFill{height:100%;background:linear-gradient(90deg,#49baff,#ffd45a);border-radius:99px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#142a40;border:2px solid #80b9d8;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;z-index:10;font-weight:800;box-shadow:0 8px 24px #10263866;text-align:center;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:#142a40;border:2px solid #80b9d8;border-radius:999px;padding:12px 20px;opacity:0;pointer-events:none;transition:.2s;z-index:10;font-weight:800;text-align:center;max-width:90vw}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .intro{position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,#375c7c,#101a2b 70%);display:flex;align-items:center;justify-content:center;z-index:20;padding:18px}
 .introBox{width:min(760px,100%);text-align:center;background:#192b42;border:1px solid #58738f;border-radius:22px;padding:18px;box-shadow:0 12px 0 #091321,0 25px 60px #0008}
@@ -55,8 +53,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 .introButtons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:13px}
 .secondary{background:#344a65;padding:12px 18px;border-radius:12px;font-weight:800}
 .footer{text-align:center;color:#8298b2;font-size:11px;margin:16px 0}
-button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.sidePanel{display:block;max-height:none}.controls{grid-template-columns:1fr}.action{width:100%}.hint{grid-column:auto}.stats{width:100%}.stat{flex:1;text-align:center}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.action{width:100%}.stats{width:100%}.stat{flex:1;text-align:center}}
 </style>
 </head>
 <body>
@@ -74,10 +71,7 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
   </header>
   <div class="layout">
     <section class="gamePanel">
-      <div class="gameTop">
-        <b>🧱 Roblox-Wurf-Arena</b>
-        <span class="pill" id="status">Bereit zum Werfen</span>
-      </div>
+      <div class="gameTop"><b>🧱 Roblox-Wurf-Arena</b><span class="pill" id="status">Bereit zum Werfen</span></div>
       <canvas id="game" width="800" height="480" aria-label="Spielarena"></canvas>
       <div class="controls">
         <div class="powerWrap">
@@ -93,14 +87,8 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
         <button class="tab active" data-tab="shop">🛒 Shop</button>
         <button class="tab" data-tab="upgrades">⚡ Upgrades</button>
       </div>
-      <div id="shopPanel">
-        <h2>🛒 Gegenstands-Shop</h2>
-        <div id="shop"></div>
-      </div>
-      <div id="upgradesPanel" style="display:none">
-        <h2>⚡ Benjamin-Upgrades</h2>
-        <div id="upgrades"></div>
-      </div>
+      <div id="shopPanel"><h2>🛒 Gegenstands-Shop</h2><div id="shop"></div></div>
+      <div id="upgradesPanel" style="display:none"><h2>⚡ Benjamin-Upgrades</h2><div id="upgrades"></div></div>
     </aside>
   </div>
   <div class="footer">Fortschritt lokal gespeichert · GitHub Pages</div>
@@ -115,7 +103,7 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
       <button class="action" id="introStart">▶ Intro mit Sound starten</button>
       <button class="secondary" id="skipIntro">Überspringen</button>
     </div>
-    <p style="color:#9bb0c8;margin-top:10px;font-size:12px">Sound startet nach dem Klick (Browser-Regel).</p>
+    <p style="color:#9bb0c8;margin-top:10px;font-size:12px">Sound startet nach dem Klick.</p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
