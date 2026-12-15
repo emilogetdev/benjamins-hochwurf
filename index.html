@@ -81,7 +81,6 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 }
 .itemRow,.upRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .itemName,.upName{font-weight:800}
-.itemEmoji{font-size:27px}
 .small{font-size:11px;color:#607b92;margin-top:3px}
 .buy,.upBuy{
   background:linear-gradient(#50c8ff,#168bd0);padding:8px 11px;border-radius:7px;
@@ -143,7 +142,6 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
       <div class="stat">📏 Wurf: <span id="height">0.0 m</span></div>
     </div>
   </header>
-
   <div class="layout">
     <section class="gamePanel">
       <div class="gameTop">
@@ -157,10 +155,9 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
           <div class="powerTrack"><div class="powerFill" id="powerFill"></div></div>
         </div>
         <button class="action" id="throwBtn">HALTEN = AUFLADEN</button>
-        <div class="hint">Maus / Touch gedrückt halten und loslassen · Leertaste halten und loslassen · Benjamin fängt automatisch</div>
+        <div class="hint">Maus / Touch halten und loslassen · Leertaste · Benjamin fängt automatisch</div>
       </div>
     </section>
-
     <aside class="sidePanel">
       <div class="tabs">
         <button class="tab active" data-tab="shop">🛒 Shop</button>
@@ -176,9 +173,8 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
       </div>
     </aside>
   </div>
-  <div class="footer">Fortschritt wird lokal gespeichert · Benjamins Hochwerf-Simulator · GitHub Pages</div>
+  <div class="footer">Fortschritt lokal gespeichert · GitHub Pages</div>
 </div>
-
 <div class="intro" id="intro">
   <div class="introBox">
     <div class="pill">🎬 INTRO</div>
@@ -189,15 +185,9 @@ button:focus-visible{outline:3px solid #ffd45a;outline-offset:3px}
       <button class="action" id="introStart">▶ Intro starten</button>
       <button class="secondary" id="skipIntro">Überspringen</button>
     </div>
-    <p class="small" style="color:#9bb0c8;margin-top:10px">Tippe auf Start – die Geschichte spielt automatisch.</p>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
-
-<script>
-/* GAME LOGIC LOADED FROM ARTIFACT - PLACEHOLDER SHORT VERSION */
-alert('Bitte warte - volle Version wird nachgeladen');
-</script>
+<script src="game.js"></script>
 </body>
 </html>
