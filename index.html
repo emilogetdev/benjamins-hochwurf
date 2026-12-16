@@ -32,8 +32,8 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
 .hint{color:#48657c;font-size:12px;grid-column:1/-1;margin-top:-4px}
 .sidePanel{padding:14px;max-height:min(92vh,720px);overflow:auto}
 .sidePanel h2{font-size:17px;margin:0 0 10px;color:#21384d}
-.tabs{display:flex;gap:6px;margin-bottom:12px}
-.tab{flex:1;padding:8px 6px;border-radius:8px;font-size:12px;font-weight:800;background:#c9dcea;color:#2a4a63}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px;position:sticky;top:0;z-index:2;padding:3px 0;background:#e8f2fa}
+.tab{min-width:0;padding:9px 3px;border-radius:8px;font-size:12px;font-weight:800;background:#c9dcea;color:#2a4a63;white-space:nowrap}
 .tab.active{background:linear-gradient(#49baff,#1681d1);color:#fff;box-shadow:0 3px 0 #08649b}
 .itemCard,.upCard{background:linear-gradient(#fff,#e7f2fa);border:2px solid #c5d9e8;border-radius:9px;padding:11px;margin-bottom:9px;box-shadow:0 3px 0 #b1c8da}
 .itemRow,.upRow{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -93,7 +93,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:800/480;background:#9bd
       <div id="worldsPanel" style="display:none"><h2>🌍 Welten-Auswahl</h2><div id="worlds"></div></div>
     </aside>
   </div>
-  <div class="footer">Fortschritt lokal gespeichert · GitHub Pages</div>
+  <div class="footer">Fortschritt lokal gespeichert · GitHub Pages · 🌍 Welten über den dritten Tab</div>
 </div>
 <div class="intro" id="intro">
   <div class="introBox">
