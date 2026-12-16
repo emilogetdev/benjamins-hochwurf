@@ -433,7 +433,8 @@
     }
     if (throwAnim > 0) throwAnim = Math.max(0, throwAnim - dt / 1000);
     if (obj && (state === 'flying' || state === 'falling')) {
-      obj.vy += 0.012 * dt;
+      // Beim Fallen wirkt staerkere Schwerkraft; die Aufstiegsphase bleibt unveraendert.
+      obj.vy += (state === 'falling' ? 0.028 : 0.012) * dt;
       obj.y += obj.vy * (dt / 16.67);
       obj.x += obj.vx * (dt / 16.67);
       obj.angle += 0.09 * (dt / 16.67);
