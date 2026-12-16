@@ -10,17 +10,17 @@
     { id: 'drink', name: 'Durstlöscher', emoji: '🧃', price: 80, weight: 1.12 },
     { id: 'bottle', name: 'Glasflasche', emoji: '🍾', price: 220, weight: 1.28 },
     { id: 'melon', name: 'Melone', emoji: '🍉', price: 500, weight: 1.55 },
-    { id: 'tv', name: 'Fernseher', emoji: '📺', price: 1200, weight: 1.9 },
-    { id: 'sofa', name: 'Sofa', emoji: '🛋️', price: 2800, weight: 2.35 },
-    { id: 'car', name: 'Spielzeugauto', emoji: '🚗', price: 5500, weight: 2.8 },
-    { id: 'basketball', name: 'Basketball', emoji: '🏀', price: 9000, weight: 1.35 },
-    { id: 'backpack', name: 'Schulrucksack', emoji: '🎒', price: 14000, weight: 2.1 },
-    { id: 'teddy', name: 'Riesen-Teddy', emoji: '🧸', price: 22000, weight: 2.5 },
-    { id: 'guitar', name: 'Gitarre', emoji: '🎸', price: 38000, weight: 2.3 },
-    { id: 'safe', name: 'Tresor', emoji: '🔐', price: 75000, weight: 4.2 },
-    { id: 'boulder', name: 'Felsbrocken', emoji: '🪨', price: 125000, weight: 5.2 },
-    { id: 'rocket', name: 'Spielzeug-Rakete', emoji: '🚀', price: 220000, weight: 1.15 },
-    { id: 'golden', name: 'Goldener Benjamin', emoji: '👑', price: 450000, weight: 1.7 }
+    { id: 'tv', name: 'Fernseher', emoji: '📺', price: 1200, weight: 1.55 },
+    { id: 'sofa', name: 'Sofa', emoji: '🛋️', price: 2800, weight: 1.7 },
+    { id: 'car', name: 'Spielzeugauto', emoji: '🚗', price: 5500, weight: 1.65 },
+    { id: 'basketball', name: 'Basketball', emoji: '🏀', price: 9000, weight: 1.0 },
+    { id: 'backpack', name: 'Schulrucksack', emoji: '🎒', price: 14000, weight: 1.35 },
+    { id: 'teddy', name: 'Riesen-Teddy', emoji: '🧸', price: 22000, weight: 1.4 },
+    { id: 'guitar', name: 'Gitarre', emoji: '🎸', price: 38000, weight: 1.15 },
+    { id: 'safe', name: 'Tresor', emoji: '🔐', price: 75000, weight: 1.65 },
+    { id: 'boulder', name: 'Felsbrocken', emoji: '🪨', price: 125000, weight: 1.9 },
+    { id: 'rocket', name: 'Spielzeug-Rakete', emoji: '🚀', price: 220000, weight: 0.72 },
+    { id: 'golden', name: 'Goldener Benjamin', emoji: '👑', price: 450000, weight: 0.62 }
   ];
 
   const worlds = [
@@ -133,7 +133,7 @@
       const owned = save.owned.includes(it.id);
       const el = document.createElement('div');
       el.className = 'itemCard';
-      el.innerHTML = `<div class="itemRow"><div><div class="itemName">${it.emoji} ${it.name}</div><div class="small">${it.id === 'apple' ? 'Start-Gegenstand' : 'Schwerer · anderer Flug'}</div></div><button class="buy ${owned ? 'owned' : ''}">${owned ? (save.selected === it.id ? 'Ausgewählt' : 'Auswählen') : '🪙 ' + it.price}</button></div>`;
+      el.innerHTML = `<div class="itemRow"><div><div class="itemName">${it.emoji} ${it.name}</div><div class="small">${it.id === 'apple' ? 'Start-Gegenstand' : 'Bessere Flugwerte · mehr Münzen pro Fang'}</div></div><button class="buy ${owned ? 'owned' : ''}">${owned ? (save.selected === it.id ? 'Ausgewählt' : 'Auswählen') : '🪙 ' + it.price}</button></div>`;
       el.querySelector('button').addEventListener('click', () => {
         if (owned) { save.selected = it.id; persist(); sfx('buy'); toast(it.name + ' ausgewählt!'); }
         else if (save.coins >= it.price) { save.coins -= it.price; save.owned.push(it.id); save.selected = it.id; persist(); sfx('buy'); toast(it.name + ' freigeschaltet!'); }
@@ -444,7 +444,7 @@
         obj.y = catchY; state = 'caught'; $('status').textContent = 'Automatisch gefangen!';
         const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
         let gained = Math.max(3, Math.floor(obj.maxY / 55) + 3);
-        gained = Math.floor(gained * coinMul);
+        gained = Math.floor(gained * coinMul * (1 + Math.log10(it.price + 1) * 0.22));
         if (obj.isCrit) gained = Math.floor(gained * 1.5);
         save.coins += gained;
         save.best = Math.max(save.best, obj.maxY / 12);
@@ -474,8 +474,9 @@
   window.addEventListener('beforeunload', () => safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)));
   requestAnimationFrame(loop);
 
-  function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; }
+  function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; $('updateOverlay').style.display = 'flex'; }
   $('skipIntro').onclick = () => enterGame();
+  $('closeUpdate').onclick = () => { $('updateOverlay').style.display = 'none'; };
   $('introStart').onclick = () => {
     if (introPlaying) return;
     try { if (window.benjaminIntroMusic) window.benjaminIntroMusic.play(); } catch (e) {}
