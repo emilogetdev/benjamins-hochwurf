@@ -12,7 +12,15 @@
     { id: 'melon', name: 'Melone', emoji: '🍉', price: 500, weight: 1.55 },
     { id: 'tv', name: 'Fernseher', emoji: '📺', price: 1200, weight: 1.9 },
     { id: 'sofa', name: 'Sofa', emoji: '🛋️', price: 2800, weight: 2.35 },
-    { id: 'car', name: 'Spielzeugauto', emoji: '🚗', price: 5500, weight: 2.8 }
+    { id: 'car', name: 'Spielzeugauto', emoji: '🚗', price: 5500, weight: 2.8 },
+    { id: 'basketball', name: 'Basketball', emoji: '🏀', price: 9000, weight: 1.35 },
+    { id: 'backpack', name: 'Schulrucksack', emoji: '🎒', price: 14000, weight: 2.1 },
+    { id: 'teddy', name: 'Riesen-Teddy', emoji: '🧸', price: 22000, weight: 2.5 },
+    { id: 'guitar', name: 'Gitarre', emoji: '🎸', price: 38000, weight: 2.3 },
+    { id: 'safe', name: 'Tresor', emoji: '🔐', price: 75000, weight: 4.2 },
+    { id: 'boulder', name: 'Felsbrocken', emoji: '🪨', price: 125000, weight: 5.2 },
+    { id: 'rocket', name: 'Spielzeug-Rakete', emoji: '🚀', price: 220000, weight: 1.15 },
+    { id: 'golden', name: 'Goldener Benjamin', emoji: '👑', price: 450000, weight: 1.7 }
   ];
 
   const worlds = [
@@ -32,12 +40,16 @@
     { id: 'catch', name: 'Sicherer Fang', emoji: '🧤', desc: 'Größerer Fang-Bereich', max: 4, baseCost: 70, costScale: 1.7, effect: lv => 78 + lv * 10 },
     { id: 'height', name: 'Höhen-Booster', emoji: '🚀', desc: 'Jeder Wurf bekommt extra Schub', max: 10, baseCost: 180, costScale: 1.65, effect: lv => 1 + lv * 0.09 },
     { id: 'bonus', name: 'Münzregen', emoji: '💰', desc: 'Noch mehr Münzen nach jedem Fang', max: 10, baseCost: 220, costScale: 1.7, effect: lv => 1 + lv * 0.12 },
-    { id: 'luck', name: 'Glücksbringer', emoji: '🌟', desc: 'Erhöht die Chance auf Glückstreffer', max: 8, baseCost: 260, costScale: 1.8, effect: lv => lv * 0.025 }
+    { id: 'luck', name: 'Glücksbringer', emoji: '🌟', desc: 'Erhöht die Chance auf Glückstreffer', max: 8, baseCost: 260, costScale: 1.8, effect: lv => lv * 0.025 },
+    { id: 'turbo', name: 'Turbo-Antrieb', emoji: '🔥', desc: 'Gibt jedem Wurf zusätzlichen Schub', max: 12, baseCost: 420, costScale: 1.72, effect: lv => 1 + lv * 0.075 },
+    { id: 'magnet', name: 'Super-Magnet', emoji: '🧲', desc: 'Mehr Münzen bei besonders hohen Würfen', max: 10, baseCost: 550, costScale: 1.78, effect: lv => 1 + lv * 0.1 },
+    { id: 'spring', name: 'Sprungfedern', emoji: '🌀', desc: 'Benjamin fängt Gegenstände zuverlässiger', max: 8, baseCost: 650, costScale: 1.7, effect: lv => lv * 5 },
+    { id: 'overdrive', name: 'Overdrive', emoji: '⚙️', desc: 'Erhöht die gesamte Wurfleistung', max: 10, baseCost: 1200, costScale: 1.9, effect: lv => 1 + lv * 0.06 }
   ];
 
   let save = {
     coins: 0, best: 0, owned: ['apple'], selected: 'apple',
-    upgrades: { power: 0, coins: 0, charge: 0, crit: 0, catch: 0, height: 0, bonus: 0, luck: 0 }, world: 'school', ownedWorlds: ['school']
+    upgrades: { power: 0, coins: 0, charge: 0, crit: 0, catch: 0, height: 0, bonus: 0, luck: 0, turbo: 0, magnet: 0, spring: 0, overdrive: 0 }, world: 'school', ownedWorlds: ['school']
   };
 
   function safeStorageGet(key) {
@@ -90,6 +102,7 @@
   }
   function persist() {
     safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save));
+    const badge = $('saveStatus'); if (badge) badge.textContent = '💾 Lokal gespeichert';
     updateStats(); renderShop(); renderUpgrades();
   }
   function updateStats() {
@@ -363,7 +376,7 @@
     if (state !== 'ready') return;
     const it = items.find(i => i.id === save.selected);
     const force = Math.max(0.18, power / 100);
-    const powerMul = getUpgradeEffect('power');
+    const powerMul = getUpgradeEffect('power') * getUpgradeEffect('turbo') * getUpgradeEffect('overdrive');
     const critChance = Math.min(0.85, getUpgradeEffect('crit') + getUpgradeEffect('luck'));
     const isCrit = Math.random() < critChance;
     const baseVy = -(5 + force * 13) / it.weight * powerMul * getUpgradeEffect('height');
@@ -386,10 +399,24 @@
   function startCharge() { if (state === 'ready') charging = true; }
   function releaseCharge() { if (charging && state === 'ready') { charging = false; throwObject(); } }
 
-  $('throwBtn').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); else if (state === 'falling') toast('Benjamin fängt automatisch!'); });
-  $('throwBtn').addEventListener('pointerup', e => { e.preventDefault(); releaseCharge(); });
-  $('throwBtn').addEventListener('pointerleave', releaseCharge);
-  $('game').addEventListener('pointerdown', () => { if (state === 'ready') startCharge(); else if (state === 'falling') toast('Benjamin fängt automatisch!'); });
+  const throwButton = $('throwBtn');
+  throwButton.addEventListener('contextmenu', e => e.preventDefault());
+  throwButton.addEventListener('selectstart', e => e.preventDefault());
+  throwButton.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { throwButton.setPointerCapture(e.pointerId); } catch (err) {}
+    if (state === 'ready') startCharge();
+    else if (state === 'falling') toast('Benjamin fängt automatisch!');
+  });
+  throwButton.addEventListener('pointerup', e => { e.preventDefault(); releaseCharge(); });
+  throwButton.addEventListener('pointercancel', releaseCharge);
+  throwButton.addEventListener('lostpointercapture', releaseCharge);
+  throwButton.addEventListener('click', e => {
+    // Keyboard / assistive-technology activation; pointer input is handled above.
+    if (e.detail === 0 && state === 'ready') { power = 100; throwObject(); }
+  });
+  $('game').addEventListener('contextmenu', e => e.preventDefault());
+  $('game').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); else if (state === 'falling') toast('Benjamin fängt automatisch!'); });
   $('game').addEventListener('pointerup', releaseCharge);
   window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && state === 'ready') startCharge(); } });
   window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); releaseCharge(); } });
@@ -412,10 +439,10 @@
       obj.maxY = Math.max(obj.maxY, h * 12);
       $('height').textContent = (obj.maxY / 12).toFixed(1) + ' m';
       if (obj.vy > 0 && state === 'flying') { state = 'falling'; $('status').textContent = 'Kamera folgt dem Gegenstand!'; sfx('fall'); }
-      const catchY = ground - getUpgradeEffect('catch');
+      const catchY = ground - getUpgradeEffect('catch') - getUpgradeEffect('spring');
       if (obj.y >= catchY && state === 'falling') {
         obj.y = catchY; state = 'caught'; $('status').textContent = 'Automatisch gefangen!';
-        const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus');
+        const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
         let gained = Math.max(3, Math.floor(obj.maxY / 55) + 3);
         gained = Math.floor(gained * coinMul);
         if (obj.isCrit) gained = Math.floor(gained * 1.5);
@@ -442,6 +469,9 @@
   }
 
   renderShop(); renderUpgrades(); renderWorlds(); updateStats();
+  if (safeStorageGet('benjaminHighwurf_v2')) { const badge = $('saveStatus'); if (badge) badge.textContent = '💾 Spielstand geladen'; }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)); });
+  window.addEventListener('beforeunload', () => safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)));
   requestAnimationFrame(loop);
 
   function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; }
