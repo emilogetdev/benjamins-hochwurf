@@ -441,13 +441,14 @@
     requestAnimationFrame(loop);
   }
 
-  renderShop(); renderUpgrades(); updateStats();
+  renderShop(); renderUpgrades(); renderWorlds(); updateStats();
   requestAnimationFrame(loop);
 
   function enterGame() { $('intro').style.display = 'none'; introPlaying = false; }
   $('skipIntro').onclick = () => enterGame();
   $('introStart').onclick = () => {
     if (introPlaying) return;
+    try { if (window.benjaminIntroMusic) window.benjaminIntroMusic.play(); } catch (e) {}
     introPlaying = true; introStart = performance.now();
     $('introStart').disabled = true; $('introStart').textContent = 'Läuft …';
   };
