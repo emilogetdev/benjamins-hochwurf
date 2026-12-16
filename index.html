@@ -67,6 +67,11 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
 .action{min-height:54px;font-size:15px;}
 .action:focus-visible,.buy:focus-visible,.upBuy:focus-visible,.tab:focus-visible{outline:3px solid #ffd45a;outline-offset:3px;}
 #throwBtn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+
+.updateOverlay{position:fixed;inset:0;background:#071321bb;display:none;align-items:center;justify-content:center;z-index:30;padding:18px}
+.updateBox{width:min(520px,100%);background:linear-gradient(#f8fbff,#dceaf5);color:#24364a;border:4px solid #fff;border-radius:5px;padding:20px;box-shadow:0 8px 0 #536f86,0 18px 45px #0008}
+.updateBox h2{margin:0 0 8px;font-size:23px}.updateBox ul{padding-left:22px;line-height:1.65}.updateBox .action{width:100%;margin-top:8px}
+.updateTag{display:inline-block;background:#ffe08a;color:#553b00;padding:5px 9px;font-weight:900;margin-bottom:8px;border:2px solid #fff;border-radius:3px}
 </style>
 </head>
 <body>
@@ -119,6 +124,20 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
       <button class="secondary" id="skipIntro">Überspringen</button>
     </div>
     <p style="color:#9bb0c8;margin-top:10px;font-size:12px">Sound startet nach dem Klick.</p>
+  </div>
+</div>
+<div class="updateOverlay" id="updateOverlay" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+  <div class="updateBox">
+    <div class="updateTag">🆕 NEUES UPDATE</div>
+    <h2 id="updateTitle">Update-Log · Version 1.1</h2>
+    <p>Willkommen zurück! Das ist neu im Hochwerf-Simulator:</p>
+    <ul>
+      <li>💪 Teure Gegenstände fliegen jetzt deutlich besser.</li>
+      <li>🪙 Wertvolle Items bringen mehr Münzen pro Fang.</li>
+      <li>🚀 Rakete und Goldener Benjamin sind besonders starke Items.</li>
+      <li>🧱 Kleine Verbesserungen am Spiel-Balancing.</li>
+    </ul>
+    <button class="action" id="closeUpdate">LOS GEHT'S!</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
