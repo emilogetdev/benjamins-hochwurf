@@ -444,7 +444,7 @@
   renderShop(); renderUpgrades(); renderWorlds(); updateStats();
   requestAnimationFrame(loop);
 
-  function enterGame() { $('intro').style.display = 'none'; introPlaying = false; }
+  function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; }
   $('skipIntro').onclick = () => enterGame();
   $('introStart').onclick = () => {
     if (introPlaying) return;
