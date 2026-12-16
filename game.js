@@ -249,7 +249,7 @@
     drawBackground(ctx, 800, 480, ground);
     drawBenjamin(ctx, 400, ground, 1.08, throwAnim > 0);
     if (obj) {
-      const it = items.find(i => i.id === save.selected);
+      const it = items.find(i => i.id === obj.itemId) || items[0];
       drawItem(ctx, it, obj.x, obj.y, obj.angle, 40);
       if (obj.y > ground - 100 && obj.vy > 0) {
         ctx.strokeStyle = obj.isCrit ? '#ffd45a' : '#fff'; ctx.lineWidth = obj.isCrit ? 3 : 2;
@@ -380,9 +380,9 @@
     const critChance = Math.min(0.85, getUpgradeEffect('crit') + getUpgradeEffect('luck'));
     const isCrit = Math.random() < critChance;
     // Der Kaufpreis bestimmt die Flughoehe direkt: teurere Items fliegen immer hoeher.
-    const itemFlightBonus = 1 + Math.log10(it.price + 1) * 1.4;
+    const itemFlightBonus = 1 + Math.min(1.5, Math.log10(it.price + 1) * 0.32);
     const baseVy = -(5 + force * 13) * powerMul * getUpgradeEffect('height') * itemFlightBonus;
-    obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price };
+    obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price, itemId: it.id };
     state = 'flying'; throwAnim = 0.35; power = 0; charging = false;
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
     $('status').textContent = isCrit ? '🍀 Glückstreffer!' : 'Gegenstand fliegt!';
