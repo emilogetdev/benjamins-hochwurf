@@ -380,7 +380,7 @@
     const critChance = Math.min(0.85, getUpgradeEffect('crit') + getUpgradeEffect('luck'));
     const isCrit = Math.random() < critChance;
     // Der Kaufpreis bestimmt die Flughoehe direkt: teurere Items fliegen immer hoeher.
-    const itemFlightBonus = 1 + Math.log10(it.price + 1) * 0.55;
+    const itemFlightBonus = 1 + Math.log10(it.price + 1) * 1.4;
     const baseVy = -(5 + force * 13) * powerMul * getUpgradeEffect('height') * itemFlightBonus;
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price };
     state = 'flying'; throwAnim = 0.35; power = 0; charging = false;
@@ -447,7 +447,7 @@
         const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
         let gained = Math.max(3, Math.floor(obj.maxY / 42) + 5);
         // Auszahlung richtet sich nach dem Item, das tatsaechlich geworfen wurde.
-        const itemValueBonus = 1 + Math.log10((obj.itemPrice || 0) + 1) * 1.25;
+        const itemValueBonus = 1 + Math.log10((obj.itemPrice || 0) + 1) * 3;
         gained = Math.floor(gained * coinMul * itemValueBonus);
         if (obj.isCrit) gained = Math.floor(gained * 1.5);
         save.coins += gained;
