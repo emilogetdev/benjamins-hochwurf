@@ -15,17 +15,29 @@
     { id: 'car', name: 'Spielzeugauto', emoji: '🚗', price: 5500, weight: 2.8 }
   ];
 
+  const worlds = [
+    { id:'school', name:'Schulhof', emoji:'🏫', price:0, sky1:'#83cbed', sky2:'#e9f8ff', ground:'#527b5d', detail:'#85b78c', desc:'Die klassische Arena.' },
+    { id:'beach', name:'Strand', emoji:'🏖️', price:350, sky1:'#38bdf8', sky2:'#d9f6ff', ground:'#d8b878', detail:'#f4d99b', desc:'Sonne, Sand und Meer.' },
+    { id:'forest', name:'Zauberwald', emoji:'🌲', price:1200, sky1:'#174b43', sky2:'#9bc8a1', ground:'#315c3c', detail:'#6e9b55', desc:'Eine geheimnisvolle Wald-Arena.' },
+    { id:'moon', name:'Mond', emoji:'🌙', price:5000, sky1:'#111827', sky2:'#64748b', ground:'#626b7a', detail:'#aab4c4', desc:'Schwerelose Mond-Atmosphäre.' },
+    { id:'candy', name:'Candy-Welt', emoji:'🍬', price:15000, sky1:'#f5a7d6', sky2:'#ffe4f2', ground:'#c77bc1', detail:'#f4b9e8', desc:'Alles ist bunt und süß.' },
+    { id:'space', name:'Weltraum', emoji:'🚀', price:50000, sky1:'#090d2b', sky2:'#343c83', ground:'#29245e', detail:'#5554a5', desc:'Die ultimative Hochwurf-Arena.' }
+  ];
+
   const upgradeDefs = [
     { id: 'power', name: 'Wurfkraft', emoji: '💪', desc: 'Mehr Startgeschwindigkeit beim Werfen', max: 8, baseCost: 40, costScale: 1.55, effect: lv => 1 + lv * 0.12 },
     { id: 'coins', name: 'Münzen-Magnet', emoji: '🧲', desc: 'Mehr Münzen pro Fang', max: 8, baseCost: 50, costScale: 1.6, effect: lv => 1 + lv * 0.18 },
     { id: 'charge', name: 'Schnell-Laden', emoji: '⚡', desc: 'Power-Leiste lädt schneller', max: 6, baseCost: 60, costScale: 1.65, effect: lv => 1 + lv * 0.2 },
     { id: 'crit', name: 'Glückstreffer', emoji: '🍀', desc: 'Chance auf Bonus-Höhe & Münzen', max: 5, baseCost: 90, costScale: 1.75, effect: lv => lv * 0.08 },
-    { id: 'catch', name: 'Sicherer Fang', emoji: '🧤', desc: 'Größerer Fang-Bereich', max: 4, baseCost: 70, costScale: 1.7, effect: lv => 78 + lv * 10 }
+    { id: 'catch', name: 'Sicherer Fang', emoji: '🧤', desc: 'Größerer Fang-Bereich', max: 4, baseCost: 70, costScale: 1.7, effect: lv => 78 + lv * 10 },
+    { id: 'height', name: 'Höhen-Booster', emoji: '🚀', desc: 'Jeder Wurf bekommt extra Schub', max: 10, baseCost: 180, costScale: 1.65, effect: lv => 1 + lv * 0.09 },
+    { id: 'bonus', name: 'Münzregen', emoji: '💰', desc: 'Noch mehr Münzen nach jedem Fang', max: 10, baseCost: 220, costScale: 1.7, effect: lv => 1 + lv * 0.12 },
+    { id: 'luck', name: 'Glücksbringer', emoji: '🌟', desc: 'Erhöht die Chance auf Glückstreffer', max: 8, baseCost: 260, costScale: 1.8, effect: lv => lv * 0.025 }
   ];
 
   let save = {
     coins: 0, best: 0, owned: ['apple'], selected: 'apple',
-    upgrades: { power: 0, coins: 0, charge: 0, crit: 0, catch: 0 }
+    upgrades: { power: 0, coins: 0, charge: 0, crit: 0, catch: 0, height: 0, bonus: 0, luck: 0 }, world: 'school', ownedWorlds: ['school']
   };
 
   function safeStorageGet(key) {
@@ -42,7 +54,7 @@
 
   try {
     const s = JSON.parse(safeStorageGet('benjaminHighwurf_v2') || 'null');
-    if (s) save = { ...save, ...s, upgrades: { ...save.upgrades, ...(s.upgrades || {}) } };
+    if (s) save = { ...save, ...s, upgrades: { ...save.upgrades, ...(s.upgrades || {}) }, ownedWorlds: Array.isArray(s.ownedWorlds) ? s.ownedWorlds : ['school'] };
   } catch (e) {}
 
   let state = 'ready', power = 0, charging = false, obj = null, throwAnim = 0;
@@ -97,6 +109,8 @@
       const tab = btn.dataset.tab;
       $('shopPanel').style.display = tab === 'shop' ? 'block' : 'none';
       $('upgradesPanel').style.display = tab === 'upgrades' ? 'block' : 'none';
+      $('worldsPanel').style.display = tab === 'worlds' ? 'block' : 'none';
+      if (tab === 'worlds') renderWorlds();
     });
   });
 
@@ -132,6 +146,23 @@
         });
       }
       $('upgrades').appendChild(el);
+    });
+  }
+
+  function renderWorlds() {
+    $('worlds').innerHTML = '';
+    worlds.forEach(world => {
+      const owned = save.ownedWorlds.includes(world.id);
+      const selected = save.world === world.id;
+      const el = document.createElement('div');
+      el.className = 'itemCard';
+      el.innerHTML = `<div class="itemRow"><div><div class="itemName">${world.emoji} ${world.name} ${selected ? '✓' : ''}</div><div class="small">${world.desc}</div></div><button class="buy ${selected ? 'owned' : ''}" ${!owned && save.coins < world.price ? 'disabled' : ''}>${selected ? 'Aktiv' : owned ? 'Auswählen' : '🪙 ' + world.price}</button></div>`;
+      el.querySelector('button').addEventListener('click', () => {
+        if (owned) { save.world = world.id; persist(); renderWorlds(); toast(world.name + ' ausgewählt!'); sfx('buy'); }
+        else if (save.coins >= world.price) { save.coins -= world.price; save.ownedWorlds.push(world.id); save.world = world.id; persist(); renderWorlds(); toast(world.name + ' freigeschaltet!'); sfx('buy'); }
+        else toast('Noch nicht genug Münzen!');
+      });
+      $('worlds').appendChild(el);
     });
   }
 
@@ -180,7 +211,7 @@
     c.fillStyle = '#d84f42'; c.fillRect(612, groundY - 184, 144, 23);
     c.fillStyle = '#8fd7ff'; c.fillRect(642, groundY - 135, 27, 30); c.fillRect(699, groundY - 135, 27, 30);
     c.fillStyle = '#8a6748'; c.fillRect(674, groundY - 83, 24, 48);
-    c.fillStyle = '#527b5d'; c.fillRect(0, groundY, w, h - groundY);
+    c.fillStyle = world.ground; c.fillRect(0, groundY, w, h - groundY);
     for (let x = 10; x < w; x += 34) {
       for (let y = groundY + 12; y < h; y += 32) {
         c.fillStyle = '#88a96e'; c.fillRect(x, y, 17, 7);
@@ -332,9 +363,9 @@
     const it = items.find(i => i.id === save.selected);
     const force = Math.max(0.18, power / 100);
     const powerMul = getUpgradeEffect('power');
-    const critChance = getUpgradeEffect('crit');
+    const critChance = Math.min(0.85, getUpgradeEffect('crit') + getUpgradeEffect('luck'));
     const isCrit = Math.random() < critChance;
-    const baseVy = -(5 + force * 13) / it.weight * powerMul;
+    const baseVy = -(5 + force * 13) / it.weight * powerMul * getUpgradeEffect('height');
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit };
     state = 'flying'; throwAnim = 0.35; power = 0; charging = false;
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
@@ -383,7 +414,7 @@
       const catchY = ground - getUpgradeEffect('catch');
       if (obj.y >= catchY && state === 'falling') {
         obj.y = catchY; state = 'caught'; $('status').textContent = 'Automatisch gefangen!';
-        const coinMul = getUpgradeEffect('coins');
+        const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus');
         let gained = Math.max(3, Math.floor(obj.maxY / 55) + 3);
         gained = Math.floor(gained * coinMul);
         if (obj.isCrit) gained = Math.floor(gained * 1.5);
