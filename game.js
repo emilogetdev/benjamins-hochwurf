@@ -379,7 +379,9 @@
     const powerMul = getUpgradeEffect('power') * getUpgradeEffect('turbo') * getUpgradeEffect('overdrive');
     const critChance = Math.min(0.85, getUpgradeEffect('crit') + getUpgradeEffect('luck'));
     const isCrit = Math.random() < critChance;
-    const baseVy = -(5 + force * 13) / it.weight * powerMul * getUpgradeEffect('height');
+    // Teure Items erhalten einen deutlichen Flugbonus, damit sie sichtbar höher fliegen.
+    const itemFlightBonus = 1 + Math.log10(it.price + 1) * 0.13;
+    const baseVy = -(5 + force * 13) / it.weight * powerMul * getUpgradeEffect('height') * itemFlightBonus;
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit };
     state = 'flying'; throwAnim = 0.35; power = 0; charging = false;
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
@@ -443,8 +445,11 @@
       if (obj.y >= catchY && state === 'falling') {
         obj.y = catchY; state = 'caught'; $('status').textContent = 'Automatisch gefangen!';
         const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
-        let gained = Math.max(3, Math.floor(obj.maxY / 55) + 3);
-        gained = Math.floor(gained * coinMul * (1 + Math.log10(it.price + 1) * 0.22));
+        let gained = Math.max(3, Math.floor(obj.maxY / 42) + 5);
+        const caughtItem = items.find(item => item.id === save.selected) || items[0];
+        // Item value strongly boosts the payout; expensive unlocks should feel worth buying.
+        const itemValueBonus = 1 + Math.log10(caughtItem.price + 1) * 0.48;
+        gained = Math.floor(gained * coinMul * itemValueBonus);
         if (obj.isCrit) gained = Math.floor(gained * 1.5);
         save.coins += gained;
         save.best = Math.max(save.best, obj.maxY / 12);
