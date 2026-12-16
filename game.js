@@ -194,17 +194,18 @@
 
   function drawBackground(c, w, h, groundY) {
     c.clearRect(0, 0, w, h);
+    const world = worlds.find(wr => wr.id === save.world) || worlds[0];
     const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#83cbed'); g.addColorStop(0.7, '#c7edfa'); g.addColorStop(1, '#e9f8ff');
+    g.addColorStop(0, world.sky1); g.addColorStop(0.7, world.sky2); g.addColorStop(1, world.sky2);
     c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.fillStyle = '#ffffffa8';
     [[90, 75, 38], [130, 68, 48], [170, 78, 32], [590, 95, 34], [630, 83, 45], [672, 96, 28]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r * 0.55, 0, 7); c.fill(); });
-    c.fillStyle = '#85b78c'; c.fillRect(0, groundY - 35, w, 35);
-    c.fillStyle = '#67a878'; c.fillRect(0, groundY - 10, w, 10);
+    c.fillStyle = world.detail; c.fillRect(0, groundY - 35, w, 35);
+    c.fillStyle = world.ground; c.fillRect(0, groundY - 10, w, 10);
     for (let i = 0; i < 10; i++) {
       const x = i * 94 - 10;
-      c.fillStyle = i % 2 ? '#9bc7a2' : '#a9d2ac'; c.fillRect(x, groundY - 60, 55, 25);
-      c.fillStyle = '#74a982'; c.fillRect(x + 8, groundY - 75, 40, 15);
+      c.fillStyle = world.detail; c.fillRect(x, groundY - 60, 55, 25);
+      c.fillStyle = world.ground; c.fillRect(x + 8, groundY - 75, 40, 15);
     }
     c.fillStyle = '#e7e9ed'; c.fillRect(625, groundY - 155, 118, 120);
     c.fillStyle = '#b9c9d8'; c.fillRect(615, groundY - 165, 138, 16);
