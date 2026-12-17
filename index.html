@@ -112,41 +112,68 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
       <div id="worldsPanel" style="display:none"><h2>🌍 Welten-Auswahl</h2><div id="worlds"></div></div>
     </aside>
   </div>
-  <div class="footer"><span id="saveStatus">💾 Lokal gespeichert</span> · GitHub Pages · 🌍 Welten über den dritten Tab</div>
+  <div class="footer"><span id="saveStatus">💾 Lokal gespeichert</span> · GitHub Pages · 🌍 Welten über den dritten Tab<br><button class="secondary" id="resetProgressFooter" type="button">↻ SPIELSTAND ZURÜCKSETZEN</button></div>
 </div>
 <div class="intro" id="intro">
   <div class="introBox">
-    <div class="pill">🎬 INTRO</div>
-    <h2>Benjamins Hochwerf-Simulator</h2>
-    <p>Ein ganz normaler Tag am Schulsportplatz …</p>
-    <canvas id="introCanvas" width="800" height="320"></canvas>
-    <div class="introButtons">
-      <button class="action" id="introStart">▶ Intro mit Sound starten</button>
-      <button class="secondary" id="skipIntro">Überspringen</button>
+    <div class="introHero">
+      <div class="heroEyebrow">BENJAMIN STUDIOS <span>•</span> SIMULATOR</div>
+      <div class="heroLogo">🚀</div>
+      <div class="heroTitle">HOCHWERF-<br><span>SIMULATOR</span></div>
+      <p class="heroLead">Wie hoch kannst du werfen?</p>
+      <div class="heroBlocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <p style="color:#9bb0c8;margin-top:10px;font-size:12px">Sound startet nach dem Klick.</p>
+    <div class="heroInfo">
+      <div><b>🪙 SAMMLE MÜNZEN</b><small>Fange deine Gegenstände und verdiene Belohnungen.</small></div>
+      <div><b>⚡ WERDE STÄRKER</b><small>Kaufe Upgrades und schalte neue Welten frei.</small></div>
+      <div><b>🏆 HOL DIR DEN REKORD</b><small>Wirf höher als je zuvor.</small></div>
+    </div>
+    <canvas id="introCanvas" width="800" height="320" aria-hidden="true"></canvas>
+    <div class="introButtons">
+      <button class="action" id="introStart">▶ SPIEL STARTEN</button>
+      <button class="secondary" id="skipIntro">DIREKT ZUR ARENA</button>
+      <button class="resetProgress" id="resetProgressNow" type="button">↻ SPIELSTAND ZURÜCKSETZEN</button>
+    </div>
+    <p class="heroFootnote">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert.</p>
   </div>
 </div>
 <div class="updateOverlay" id="updateOverlay" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
   <div class="updateBox">
     <div class="updateTag">🆕 NEUES UPDATE</div>
-    <h2 id="updateTitle">Update-Log · Version 2.0</h2>
+    <h2 id="updateTitle">Willkommen in Version 3.0</h2>
     <p>Willkommen zurück! Das ist neu im Hochwerf-Simulator:</p>
     <ul>
-      <li>🧱 Komplett überarbeitete Roblox-inspirierte Oberfläche mit klarer Navigation.</li>
-      <li>🎬 Neues Intro-Layout mit Story-Szene und Skip-Option.</li>
+      <li>🎮 Neues, aufgeräumtes Roblox-inspiriertes Design.</li>
+      <li>🚀 Neues Startmenü mit direktem Einstieg ins Spiel.</li>
       <li>🧤 Neuer Fang-Modus: Gegenstände müssen im richtigen Moment aktiv gefangen werden.</li>
       <li>🏆 Anspruchsvolleres Balancing und überarbeitete Belohnungen.</li>
-      <li>↻ Einmaliger Pflicht-Reset für alte Spielstände, damit Version 2.0 sauber startet.</li>
+      <li>↻ Spielstand wurde für Version 3.0 automatisch zurückgesetzt.</li>
     </ul>
     <button class="action" id="closeUpdate">LOS GEHT'S!</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<script src="intro-music.js"></script>
-<script src="game.js?v=2.0"></script>
+<script>
+/* Version 3: force one clean game start BEFORE game.js reads any saved data. */
+(() => {
+  const marker = 'benjamin_reset_version';
+  try {
+    if (localStorage.getItem(marker) !== '3') {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key !== marker && (/^benjamin/i.test(key) || /challenge/i.test(key))) keys.push(key);
+      }
+      keys.forEach(key => localStorage.removeItem(key));
+      localStorage.setItem(marker, '3');
+    }
+  } catch (error) {
+    window.__benjaminStorageError = true;
+  }
+})();
+</script>
+<script src="game.js?v=3.0"></script>
 <script src="challenge-mode.js?v=2"></script>
-<script src="sound-hook.js"></script>
 <script src="roblox-upgrade.js?v=3"></script>
 </body>
 </html>
