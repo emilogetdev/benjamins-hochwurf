@@ -383,7 +383,8 @@
     const itemFlightBonus = 1 + Math.min(1.5, Math.log10(it.price + 1) * 0.32);
     const baseVy = -(5 + force * 13) * powerMul * getUpgradeEffect('height') * itemFlightBonus;
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price, itemId: it.id };
-    state = 'flying'; throwAnim = 0.35; power = 0; charging = false; skipFlight = false;\n    $('skipFlightBtn').hidden = false; $('skipFlightBtn').textContent = '⏩ FLUG ÜBERSPRINGEN';
+    state = 'flying'; throwAnim = 0.35; power = 0; charging = false; skipFlight = false;
+    $('skipFlightBtn').hidden = false; $('skipFlightBtn').textContent = '⏩ FLUG ÜBERSPRINGEN';
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
     $('status').textContent = isCrit ? '🍀 Glückstreffer!' : 'Gegenstand fliegt!';
     $('throwBtn').textContent = 'WIRD GEWORFEN';
@@ -392,13 +393,20 @@
   }
 
   function resetRound() {
-    obj = null; state = 'ready';
+    obj = null; state = 'ready'; skipFlight = false; $('skipFlightBtn').hidden = true;
     $('status').textContent = 'Bereit zum Werfen';
     $('throwBtn').textContent = 'HALTEN = AUFLADEN';
     updateStats();
   }
 
-  $('skipFlightBtn').addEventListener('click', () => {\n    if (state !== 'flying' && state !== 'falling') return;\n    skipFlight = true;\n    $('skipFlightBtn').textContent = '⏩ WIRD ÜBERSPRUNGEN …';\n    $('status').textContent = 'Flug wird beschleunigt …';\n  });\n\n  function startCharge() { if (state === 'ready') charging = true; }
+  $('skipFlightBtn').addEventListener('click', () => {
+    if (state !== 'flying' && state !== 'falling') return;
+    skipFlight = true;
+    $('skipFlightBtn').textContent = '⏩ WIRD ÜBERSPRUNGEN …';
+    $('status').textContent = 'Flug wird beschleunigt …';
+  });
+
+  function startCharge() { if (state === 'ready') charging = true; }
   function releaseCharge() { if (charging && state === 'ready') { charging = false; throwObject(); } }
 
   const throwButton = $('throwBtn');
@@ -434,10 +442,11 @@
     if (throwAnim > 0) throwAnim = Math.max(0, throwAnim - dt / 1000);
     if (obj && (state === 'flying' || state === 'falling')) {
       // Beim Fallen wirkt staerkere Schwerkraft; die Aufstiegsphase bleibt unveraendert.
-      obj.vy += (state === 'falling' ? 0.028 : 0.012) * dt;
-      obj.y += obj.vy * (dt / 16.67);
-      obj.x += obj.vx * (dt / 16.67);
-      obj.angle += 0.09 * (dt / 16.67);
+      const flightDt = dt * (skipFlight ? 28 : 1);
+      obj.vy += (state === 'falling' ? 0.028 : 0.012) * flightDt;
+      obj.y += obj.vy * (flightDt / 16.67);
+      obj.x += obj.vx * (flightDt / 16.67);
+      obj.angle += 0.09 * (flightDt / 16.67);
       const h = Math.max(0, (ground - 180 - obj.y) / 12);
       obj.maxY = Math.max(obj.maxY, h * 12);
       $('height').textContent = (obj.maxY / 12).toFixed(1) + ' m';
