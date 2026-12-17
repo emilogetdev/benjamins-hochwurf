@@ -123,6 +123,7 @@
       $('shopPanel').style.display = tab === 'shop' ? 'block' : 'none';
       $('upgradesPanel').style.display = tab === 'upgrades' ? 'block' : 'none';
       $('worldsPanel').style.display = tab === 'worlds' ? 'block' : 'none';
+      const dp = $('devicePanel'); if (dp) dp.style.display = tab === 'device' ? 'block' : 'none';
       if (tab === 'worlds') renderWorlds();
     });
   });
@@ -183,70 +184,21 @@
     c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
   }
 
-  function drawBenjamin(c, x, y, scale = 1, pose = 0) {
-    c.save();
-    c.translate(x, y);
-    c.scale(scale, scale);
-    const bounce = pose ? -4 : 0;
-
-    // Ground shadow and chunky blue sneakers.
-    c.fillStyle = '#172d40aa';
-    c.beginPath(); c.ellipse(0, 0, 48, 10, 0, 0, Math.PI * 2); c.fill();
-    rounded(c, -31, -23, 34, 19, 4, '#159bd7');
-    rounded(c, 4, -23, 34, 19, 4, '#159bd7');
-    c.fillStyle = '#dff7ff';
-    c.fillRect(-28, -10, 29, 4); c.fillRect(7, -10, 29, 4);
-
-    // Dark joggers with clear block-shaped legs.
-    rounded(c, -27, -83 + bounce, 24, 64, 3, '#263d59');
-    rounded(c, 4, -83 + bounce, 24, 64, 3, '#263d59');
-    c.fillStyle = '#3c5a79';
-    c.fillRect(-22, -75 + bounce, 5, 43); c.fillRect(10, -75 + bounce, 5, 43);
-
-    // Orange hoodie torso and sleeves.
-    rounded(c, -39, -157 + bounce, 78, 76, 7, '#f47b20');
-    rounded(c, -45, -151 + bounce, 17, 58, 5, '#d95b16');
-    rounded(c, 28, -151 + bounce, 17, 58, 5, '#ff9a36');
-    c.fillStyle = '#ffd36b';
-    c.fillRect(-3, -146 + bounce, 6, 59);
-    rounded(c, -15, -137 + bounce, 30, 18, 4, '#d95b16');
-    c.fillStyle = '#fff1d2';
-    c.fillRect(-4, -133 + bounce, 8, 7);
-    c.fillStyle = '#202a35';
-    c.fillRect(-34, -84 + bounce, 68, 4);
-
-    // New face, dark swept hair and bright cap band.
-    rounded(c, -25, -213 + bounce, 50, 56, 8, '#efbd91');
-    c.fillStyle = '#d99d72';
-    c.fillRect(-30, -190 + bounce, 6, 15);
-    c.fillRect(24, -190 + bounce, 6, 15);
-    c.fillStyle = '#30241e';
-    c.beginPath();
-    c.moveTo(-29, -197 + bounce); c.lineTo(-27, -220 + bounce);
-    c.lineTo(-10, -226 + bounce); c.lineTo(-2, -216 + bounce);
-    c.lineTo(9, -227 + bounce); c.lineTo(21, -216 + bounce);
-    c.lineTo(29, -220 + bounce); c.lineTo(29, -192 + bounce);
-    c.lineTo(17, -200 + bounce); c.lineTo(5, -194 + bounce);
-    c.lineTo(-9, -201 + bounce); c.lineTo(-20, -193 + bounce);
-    c.closePath(); c.fill();
-    c.fillStyle = '#18232d';
-    c.fillRect(-13, -188 + bounce, 5, 7);
-    c.fillRect(8, -188 + bounce, 5, 7);
-    c.strokeStyle = '#8b4d38'; c.lineWidth = 2.5;
-    c.beginPath(); c.arc(0, -174 + bounce, 8, 0.18, Math.PI - 0.18); c.stroke();
-
-    // Arms move up during the throw.
-    c.save(); c.translate(-38, -146 + bounce); c.rotate(pose ? -0.85 : 0.12);
-    rounded(c, -8, 0, 17, 43, 6, '#f47b20');
-    rounded(c, -7, 37, 15, 13, 5, '#efbd91');
-    c.restore();
-    c.save(); c.translate(38, -146 + bounce); c.rotate(pose ? -0.95 : -0.12);
-    rounded(c, -8, 0, 17, 43, 6, '#ff9a36');
-    rounded(c, -7, 37, 15, 13, 5, '#efbd91');
-    c.restore();
-    c.restore();
-  }
-  function drawBackground(c, w, h, groundY) {
+  function drawBenjamin(c,x,y,scale=1,pose=0){
+ c.save();c.translate(x,y);c.scale(scale,scale);const b=pose?-4:0;
+ rounded(c,-34,-22,38,19,3,'#111820');rounded(c,4,-22,38,19,3,'#111820');
+ rounded(c,-29,-88+b,27,70,3,'#303943');rounded(c,3,-88+b,29,70,3,'#303943');
+ rounded(c,-40,-164+b,80,80,6,'#16b9b2');rounded(c,-47,-157+b,19,62,5,'#0e9e9a');rounded(c,28,-157+b,19,62,5,'#21c9c1');
+ c.fillStyle='#b9fff4';c.fillRect(-3,-155+b,6,66);rounded(c,-16,-127+b,32,17,3,'#087f7c');
+ c.fillStyle='#fff9e8';c.fillRect(-28,-174+b,56,13);c.fillStyle='#f2cf55';c.fillRect(-28,-174+b,10,13);c.fillRect(-8,-174+b,10,13);c.fillRect(12,-174+b,10,13);
+ c.fillStyle='#fff9e8';c.fillRect(12,-163+b,12,36);c.fillStyle='#f2cf55';c.fillRect(12,-163+b,12,7);c.fillRect(12,-149+b,12,7);
+ rounded(c,-25,-221+b,50,54,7,'#efbd91');c.fillStyle='#30241e';c.beginPath();c.moveTo(-29,-205+b);c.lineTo(-27,-226+b);c.lineTo(-10,-231+b);c.lineTo(0,-222+b);c.lineTo(12,-231+b);c.lineTo(28,-222+b);c.lineTo(29,-199+b);c.lineTo(15,-207+b);c.lineTo(0,-201+b);c.lineTo(-16,-207+b);c.closePath();c.fill();
+ c.fillStyle='#18232d';c.fillRect(-13,-196+b,5,7);c.fillRect(8,-196+b,5,7);c.strokeStyle='#8b4d38';c.lineWidth=2.5;c.beginPath();c.arc(0,-182+b,8,.18,Math.PI-.18);c.stroke();
+ c.fillStyle='#e8d39b';c.beginPath();c.moveTo(-29,-213+b);c.quadraticCurveTo(-31,-250+b,0,-250+b);c.quadraticCurveTo(31,-250+b,29,-213+b);c.closePath();c.fill();c.fillStyle='#cbb77f';c.fillRect(-29,-221+b,58,9);
+ c.save();c.translate(-39,-153+b);c.rotate(pose?-.85:.1);rounded(c,-8,0,17,48,5,'#16b9b2');rounded(c,-7,42,15,12,4,'#efbd91');c.restore();
+ c.save();c.translate(39,-153+b);c.rotate(pose?-.95:-.1);rounded(c,-8,0,17,48,5,'#21c9c1');rounded(c,-7,42,15,12,4,'#efbd91');c.restore();c.restore();
+}
+function drawBackground(c, w, h, groundY) {
     c.clearRect(0, 0, w, h);
     const world = worlds.find(wr => wr.id === save.world) || worlds[0];
     const g = c.createLinearGradient(0, 0, 0, h);
@@ -357,24 +309,7 @@
     const flying = sec >= 7.4 && sec < 11.5, stuck = sec >= 11.2 && sec < 13.5, laughing = sec >= 13.2;
     let x = walking ? 40 + sec * 72 : 327;
     if (sec > 3.8) x = 327;
-    c.save(); c.translate(x, 269);
-    if (laughing) c.translate(0, Math.sin(sec * 14) * 2.5);
-    const step = walking ? Math.sin(sec * 11) * 12 : 0;
-    c.fillStyle = '#2d4965'; c.save(); c.translate(-5, -43); c.rotate(step / 60); c.fillRect(-10, 0, 12, 38); c.fillStyle = '#23323d'; c.fillRect(-12, 32, 22, 7); c.restore();
-    c.fillStyle = '#3a5871'; c.save(); c.translate(5, -43); c.rotate(-step / 60); c.fillRect(-5, 0, 12, 38); c.fillStyle = '#23323d'; c.fillRect(-6, 32, 22, 7); c.restore();
-    c.save(); c.translate(0, -44); c.rotate(bend ? 0.42 : 0);
-    c.fillStyle = '#2586d1'; c.beginPath(); c.roundRect(-15, -47, 31, 49, 5); c.fill();
-    c.fillStyle = '#f4d45d'; c.fillRect(-15, -34, 31, 7);
-    c.fillStyle = '#e5b68d'; c.fillRect(-11, -72, 23, 27); c.fillRect(10, -61, 7, 7);
-    c.fillStyle = '#70442c'; c.fillRect(-12, -76, 24, 8);
-    c.fillStyle = '#8e9b69'; c.fillRect(-13, -82, 25, 9);
-    c.fillStyle = '#30251f'; c.fillRect(6, -63, 3, 3);
-    c.strokeStyle = '#784a3d'; c.lineWidth = 2; c.beginPath(); c.arc(8, -55, laughing ? 5 : 3, 0, Math.PI); c.stroke();
-    c.save(); c.translate(8, -41);
-    let armAngle = walking ? step / 35 : -0.15;
-    if (bend) armAngle = -0.95; if (throwing) armAngle = -2.55; if (flying || stuck || laughing) armAngle = -0.4;
-    c.rotate(armAngle); c.fillStyle = '#1971b7'; c.fillRect(-5, 0, 11, 31); c.fillStyle = '#e5b68d'; c.fillRect(-4, 27, 10, 8); c.restore();
-    c.restore(); c.restore();
+    drawBenjamin(c, x, 269, 0.42, throwing);
     if (bend && sec >= 5.6) drawItem(c, items[0], x + 22, 228, 0, 22);
     if (flying) {
       const q = Math.min(1, (sec - 7.4) / 3.5);
