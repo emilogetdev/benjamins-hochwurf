@@ -71,25 +71,43 @@
   const overlay=$('updateOverlay');
   const box=document.querySelector('.updateBox');
   const close=$('closeUpdate');
-  const UPDATE_KEY='benjamin_v2_reset_done';
-  let resetDone=false;
-  try{resetDone=localStorage.getItem(UPDATE_KEY)==='1'}catch(e){}
+
+  // The reset action is always available, even if an earlier attempt set the flag.
   if(box && close){
-    close.textContent=resetDone?'▶ SPIEL STARTEN':'↻ FORTSCHRITT ZURÜCKSETZEN & UPDATE STARTEN';
-    if(!resetDone){
-      close.textContent='↻ FORTSCHRITT ZURÜCKSETZEN & UPDATE STARTEN';
-      close.onclick=()=>{
-        const ok=window.confirm('Version 2.0 ist ein großer Neustart. Dein alter Spielstand wird einmalig gelöscht. Danach beginnt alles fair von vorne. Fortfahren?');
-        if(!ok)return;
-        try{
-          localStorage.removeItem('benjaminHighwurf_v2');
-          localStorage.removeItem('benjaminChallenge_v1');
-          localStorage.setItem(UPDATE_KEY,'1');
-        }catch(e){}
-        window.location.reload();
-      };
-    }else{
-      close.onclick=()=>{overlay.style.display='none'};
+    close.textContent='▶ SPIEL STARTEN';
+    close.onclick=()=>{overlay.style.display='none'};
+
+    let resetButton=$('resetProgressNow');
+    if(!resetButton){
+      resetButton=document.createElement('button');
+      resetButton.id='resetProgressNow';
+      resetButton.type='button';
+      resetButton.className='resetProgress';
+      resetButton.textContent='↻ SPIELSTAND JETZT ZURÜCKSETZEN';
+      close.insertAdjacentElement('afterend',resetButton);
     }
+    resetButton.onclick=()=>{
+      const ok=window.confirm('Wirklich den kompletten Benjamin-Spielstand löschen? Münzen, Upgrades, Welten und Missionen werden zurückgesetzt.');
+      if(!ok)return;
+      try{
+        const keys=[];
+        for(let i=0;i<localStorage.length;i++){
+          const key=localStorage.key(i);
+          if(key && (/^benjamin/i.test(key) || /challenge/i.test(key))) keys.push(key);
+        }
+        keys.forEach(key=>localStorage.removeItem(key));
+        localStorage.removeItem('benjaminHighwurf_v2');
+        localStorage.removeItem('benjaminChallenge_v1');
+        localStorage.setItem('benjamin_v2_reset_done','1');
+        if(localStorage.getItem('benjaminHighwurf_v2')!==null || localStorage.getItem('benjaminChallenge_v1')!==null){
+          throw new Error('Spielstand konnte nicht gelöscht werden');
+        }
+        window.location.reload();
+      }catch(error){
+        resetButton.textContent='FEHLER: SPEICHER NICHT ZUGÄNGLICH';
+        resetButton.disabled=true;
+        alert('Der Browser hat den lokalen Speicher blockiert. Öffne die Website in einem normalen Browserfenster und erlaube Website-Daten.');
+      }
+    };
   }
 })();
