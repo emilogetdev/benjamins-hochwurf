@@ -488,6 +488,8 @@
   window.addEventListener('beforeunload', () => safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)));
   requestAnimationFrame(loop);
 
+  window.addEventListener('benjamin-challenge-reward', e => { const amount = Math.max(0, Number(e.detail && e.detail.coins) || 0); if (amount) { save.coins += amount; persist(); toast('Mission-Belohnung: +' + amount + ' Münzen!'); sfx('buy'); } });
+
   function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; $('updateOverlay').style.display = 'flex'; }
   $('skipIntro').onclick = () => enterGame();
   $('closeUpdate').onclick = () => { $('updateOverlay').style.display = 'none'; };
