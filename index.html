@@ -98,7 +98,7 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
           <div class="powerTrack"><div class="powerFill" id="powerFill"></div></div>
         </div>
         <div class="actionButtons"><button class="action" id="throwBtn">HALTEN = AUFLADEN</button><button class="action" id="catchBtn" type="button" hidden>🧤 JETZT FANGEN!</button><button class="secondary" id="skipFlightBtn" type="button" hidden>⏩ FLUG BESCHLEUNIGEN</button></div>
-        <div class="hint">Maus / Touch halten und loslassen · Leertaste · Benjamin fängt automatisch</div>
+        <div class="hint">Maus / Touch halten und loslassen · Leertaste · 🧤 Autofang ist aktiv</div>
       </div>
     </section>
     <aside class="sidePanel">
@@ -112,19 +112,27 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
       <div id="worldsPanel" style="display:none"><h2>🌍 Welten-Auswahl</h2><div id="worlds"></div></div>
     </aside>
   </div>
-  <div class="footer"><span id="saveStatus">💾 Lokal gespeichert</span> · GitHub Pages · 🌍 Welten über den dritten Tab<br><button class="secondary" id="resetProgressFooter" type="button">↻ SPIELSTAND ZURÜCKSETZEN</button></div>
+  <div class="footer"><span id="saveStatus">💾 Lokal gespeichert</span> · Autofang aktiv · Reset Version 4 gespeichert</div>
 </div>
 <div class="intro" id="intro">
   <div class="introBox">
     <div class="introHero">
       <div class="heroEyebrow">BENJAMIN STUDIOS <span>•</span> SIMULATOR</div>
-      <div class="heroLogo">🚀</div>
+      <div class="heroCharacter" aria-hidden="true">
+        <span class="hc-shadow"></span>
+        <span class="hc-leg hc-leg-left"></span><span class="hc-leg hc-leg-right"></span>
+        <span class="hc-shoe hc-shoe-left"></span><span class="hc-shoe hc-shoe-right"></span>
+        <span class="hc-arm hc-arm-left"></span><span class="hc-arm hc-arm-right"></span>
+        <span class="hc-body"><i></i><b></b></span>
+        <span class="hc-head"><i class="hc-eye hc-eye-left"></i><i class="hc-eye hc-eye-right"></i><b class="hc-smile"></b></span>
+        <span class="hc-hair"></span>
+      </div>
       <div class="heroTitle">HOCHWERF-<br><span>SIMULATOR</span></div>
-      <p class="heroLead">Wie hoch kannst du werfen?</p>
+      <p class="heroLead">Lade den Wurf auf. Benjamin fängt automatisch.</p>
       <div class="heroBlocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="heroInfo">
-      <div><b>🪙 SAMMLE MÜNZEN</b><small>Fange deine Gegenstände und verdiene Belohnungen.</small></div>
+      <div><b>🪙 SAMMLE MÜNZEN</b><small>Benjamin fängt jeden Wurf automatisch für dich.</small></div>
       <div><b>⚡ WERDE STÄRKER</b><small>Kaufe Upgrades und schalte neue Welten frei.</small></div>
       <div><b>🏆 HOL DIR DEN REKORD</b><small>Wirf höher als je zuvor.</small></div>
     </div>
@@ -132,7 +140,7 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
     <div class="introButtons">
       <button class="action" id="introStart">▶ SPIEL STARTEN</button>
       <button class="secondary" id="skipIntro">DIREKT ZUR ARENA</button>
-      <button class="resetProgress" id="resetProgressNow" type="button">↻ SPIELSTAND ZURÜCKSETZEN</button>
+      
     </div>
     <p class="heroFootnote">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert.</p>
   </div>
@@ -140,40 +148,40 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
 <div class="updateOverlay" id="updateOverlay" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
   <div class="updateBox">
     <div class="updateTag">🆕 NEUES UPDATE</div>
-    <h2 id="updateTitle">Willkommen in Version 3.0</h2>
+    <h2 id="updateTitle">Willkommen in Version 4.0</h2>
     <p>Willkommen zurück! Das ist neu im Hochwerf-Simulator:</p>
     <ul>
       <li>🎮 Neues, aufgeräumtes Roblox-inspiriertes Design.</li>
       <li>🚀 Neues Startmenü mit direktem Einstieg ins Spiel.</li>
-      <li>🧤 Neuer Fang-Modus: Gegenstände müssen im richtigen Moment aktiv gefangen werden.</li>
+      <li>🧤 Autofang: Benjamin fängt jeden Gegenstand selbst. Kein Fangknopf nötig.</li>
       <li>🏆 Anspruchsvolleres Balancing und überarbeitete Belohnungen.</li>
-      <li>↻ Spielstand wurde für Version 3.0 automatisch zurückgesetzt.</li>
+      <li>↻ Einmaliger Reset für Version 4.0 – der Abschluss wird gespeichert und nicht wiederholt.</li>
     </ul>
     <button class="action" id="closeUpdate">LOS GEHT'S!</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-/* Version 3: force one clean game start BEFORE game.js reads any saved data. */
+/* Version 4: clear the previous save once before the game loads, then remember it. */
 (() => {
   const marker = 'benjamin_reset_version';
   try {
-    if (localStorage.getItem(marker) !== '3') {
+    if (localStorage.getItem(marker) !== '4') {
       const keys = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
         if (key && key !== marker && (/^benjamin/i.test(key) || /challenge/i.test(key))) keys.push(key);
       }
       keys.forEach(key => localStorage.removeItem(key));
-      localStorage.setItem(marker, '3');
+      localStorage.setItem(marker, '4');
     }
   } catch (error) {
     window.__benjaminStorageError = true;
   }
 })();
 </script>
-<script src="game.js?v=3.0"></script>
+<script src="game.js?v=4.0"></script>
 <script src="challenge-mode.js?v=2"></script>
-<script src="roblox-upgrade.js?v=4"></script>
+<script src="roblox-upgrade.js?v=5"></script>
 </body>
 </html>
