@@ -67,9 +67,6 @@
           const reward = g.reward;
           const status = $('status');
           data.claimed.push(g.id); data.xp += Math.floor(reward/2);
-          // Keep the reward persistent by storing a pending credit for the core save hook to apply.
-          const pending = Number(localStorage.getItem('benjaminChallenge_pendingCoins') || 0) + reward;
-          localStorage.setItem('benjaminChallenge_pendingCoins', String(pending));
           button.disabled = true; button.textContent = 'ABGEHOLT ✓';
           save(); render();
           if (status) status.textContent = 'Mission geschafft! +' + reward + ' Münzen';
@@ -107,14 +104,5 @@
     const coins = $('coins');
     if (coins) coins.textContent = String((Number(coins.textContent.replace(/[^0-9]/g,'')) || 0) + e.detail.coins);
   });
-  // Credit any rewards earned before a reload exactly once.
-  const pending = Number(localStorage.getItem('benjaminChallenge_pendingCoins') || 0);
-  if (pending > 0) {
-    try {
-      const s = JSON.parse(localStorage.getItem('benjaminHighwurf_v2') || 'null');
-      if (s) { s.coins = (Number(s.coins) || 0) + pending; localStorage.setItem('benjaminHighwurf_v2', JSON.stringify(s)); }
-      localStorage.removeItem('benjaminChallenge_pendingCoins');
-    } catch {}
-  }
   render();
 })();
