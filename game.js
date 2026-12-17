@@ -184,27 +184,68 @@
   }
 
   function drawBenjamin(c, x, y, scale = 1, pose = 0) {
-    c.save(); c.translate(x, y); c.scale(scale, scale);
-    c.fillStyle = '#243b50'; c.beginPath(); c.ellipse(0, 0, 45, 9, 0, 0, Math.PI * 2); c.fill();
-    rounded(c, -29, -73, 25, 66, 4, '#344e68'); rounded(c, 5, -73, 25, 66, 4, '#344e68');
-    rounded(c, -34, -14, 34, 13, 3, '#202d3b'); rounded(c, 3, -14, 34, 13, 3, '#202d3b');
-    rounded(c, -36, -145, 72, 76, 8, '#2586d1'); rounded(c, -44, -141, 15, 62, 5, '#1971b7'); rounded(c, 29, -141, 15, 62, 5, '#1971b7');
-    c.fillStyle = '#f4d45d'; c.fillRect(-34, -111, 68, 12);
-    for (let i = -28; i < 35; i += 16) { c.fillStyle = '#fff4d7'; c.fillRect(i, -111, 8, 12); }
-    c.fillStyle = '#f4d45d'; c.fillRect(19, -109, 12, 34); c.fillStyle = '#fff4d7'; c.fillRect(19, -98, 12, 7);
-    rounded(c, -22, -183, 44, 43, 9, '#e7b98e');
-    c.fillStyle = '#d9a77d'; c.fillRect(-27, -168, 7, 13); c.fillRect(20, -168, 7, 13);
-    rounded(c, -24, -190, 48, 15, 5, '#70442c');
-    c.fillStyle = '#70442c'; c.fillRect(-25, -181, 10, 14); c.fillRect(15, -183, 10, 15);
-    c.fillStyle = '#30251f'; c.fillRect(-11, -170, 5, 6); c.fillRect(7, -170, 5, 6);
-    c.strokeStyle = '#8c4f3d'; c.lineWidth = 2; c.beginPath(); c.arc(0, -158, 7, 0.15, Math.PI - 0.15); c.stroke();
-    rounded(c, -26, -201, 52, 16, 6, '#b7b28a'); rounded(c, -22, -211, 44, 13, 7, '#8e9b69');
-    c.fillStyle = '#d9d0a6'; c.fillRect(-25, -191, 50, 5);
-    c.save(); c.translate(-39, -135); c.rotate(pose ? -0.95 : 0.18); rounded(c, -8, 0, 17, 48, 7, '#2586d1'); rounded(c, -7, 39, 15, 13, 5, '#e7b98e'); c.restore();
-    c.save(); c.translate(38, -136); c.rotate(pose ? -0.9 : -0.12); rounded(c, -8, 0, 17, 48, 7, '#2586d1'); rounded(c, -7, 39, 15, 13, 5, '#e7b98e'); c.restore();
+    c.save();
+    c.translate(x, y);
+    c.scale(scale, scale);
+    const bounce = pose ? -4 : 0;
+
+    // Ground shadow and chunky blue sneakers.
+    c.fillStyle = '#172d40aa';
+    c.beginPath(); c.ellipse(0, 0, 48, 10, 0, 0, Math.PI * 2); c.fill();
+    rounded(c, -31, -23, 34, 19, 4, '#159bd7');
+    rounded(c, 4, -23, 34, 19, 4, '#159bd7');
+    c.fillStyle = '#dff7ff';
+    c.fillRect(-28, -10, 29, 4); c.fillRect(7, -10, 29, 4);
+
+    // Dark joggers with clear block-shaped legs.
+    rounded(c, -27, -83 + bounce, 24, 64, 3, '#263d59');
+    rounded(c, 4, -83 + bounce, 24, 64, 3, '#263d59');
+    c.fillStyle = '#3c5a79';
+    c.fillRect(-22, -75 + bounce, 5, 43); c.fillRect(10, -75 + bounce, 5, 43);
+
+    // Orange hoodie torso and sleeves.
+    rounded(c, -39, -157 + bounce, 78, 76, 7, '#f47b20');
+    rounded(c, -45, -151 + bounce, 17, 58, 5, '#d95b16');
+    rounded(c, 28, -151 + bounce, 17, 58, 5, '#ff9a36');
+    c.fillStyle = '#ffd36b';
+    c.fillRect(-3, -146 + bounce, 6, 59);
+    rounded(c, -15, -137 + bounce, 30, 18, 4, '#d95b16');
+    c.fillStyle = '#fff1d2';
+    c.fillRect(-4, -133 + bounce, 8, 7);
+    c.fillStyle = '#202a35';
+    c.fillRect(-34, -84 + bounce, 68, 4);
+
+    // New face, dark swept hair and bright cap band.
+    rounded(c, -25, -213 + bounce, 50, 56, 8, '#efbd91');
+    c.fillStyle = '#d99d72';
+    c.fillRect(-30, -190 + bounce, 6, 15);
+    c.fillRect(24, -190 + bounce, 6, 15);
+    c.fillStyle = '#30241e';
+    c.beginPath();
+    c.moveTo(-29, -197 + bounce); c.lineTo(-27, -220 + bounce);
+    c.lineTo(-10, -226 + bounce); c.lineTo(-2, -216 + bounce);
+    c.lineTo(9, -227 + bounce); c.lineTo(21, -216 + bounce);
+    c.lineTo(29, -220 + bounce); c.lineTo(29, -192 + bounce);
+    c.lineTo(17, -200 + bounce); c.lineTo(5, -194 + bounce);
+    c.lineTo(-9, -201 + bounce); c.lineTo(-20, -193 + bounce);
+    c.closePath(); c.fill();
+    c.fillStyle = '#18232d';
+    c.fillRect(-13, -188 + bounce, 5, 7);
+    c.fillRect(8, -188 + bounce, 5, 7);
+    c.strokeStyle = '#8b4d38'; c.lineWidth = 2.5;
+    c.beginPath(); c.arc(0, -174 + bounce, 8, 0.18, Math.PI - 0.18); c.stroke();
+
+    // Arms move up during the throw.
+    c.save(); c.translate(-38, -146 + bounce); c.rotate(pose ? -0.85 : 0.12);
+    rounded(c, -8, 0, 17, 43, 6, '#f47b20');
+    rounded(c, -7, 37, 15, 13, 5, '#efbd91');
+    c.restore();
+    c.save(); c.translate(38, -146 + bounce); c.rotate(pose ? -0.95 : -0.12);
+    rounded(c, -8, 0, 17, 43, 6, '#ff9a36');
+    rounded(c, -7, 37, 15, 13, 5, '#efbd91');
+    c.restore();
     c.restore();
   }
-
   function drawBackground(c, w, h, groundY) {
     c.clearRect(0, 0, w, h);
     const world = worlds.find(wr => wr.id === save.world) || worlds[0];
@@ -399,7 +440,7 @@
     if (obj.y < catchY - catchWindow) { toast('Warte, bis der Gegenstand im Fangbereich ist!'); return; }
     if (obj.y > catchY + catchWindow) { toast('Zu spät! Der Gegenstand ist vorbei.'); return; }
     obj.y = catchY; state = 'caught'; $('catchBtn').hidden = true;
-    $('status').textContent = 'Perfekter Fang!';
+    $('status').textContent = '🧤 Benjamin hat automatisch gefangen!';
     const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
     let gained = Math.max(3, Math.floor(obj.maxY / 48) + 3);
     const itemValueBonus = 1 + Math.log10((obj.itemPrice || 0) + 1) * 1.15;
@@ -412,10 +453,9 @@
       particles.push({ x: 400, y: ground - 125, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 5, life: 28,
         color: obj.isCrit ? ['#ffe36e', '#ff9f43', '#65e6a3'][i % 3] : ['#ffe36e', '#ffffff', '#65e6a3'][i % 3] });
     }
-    toast('Perfekt gefangen! +' + gained + ' 🪙');
+    toast('Autofang: Gefangen! +' + gained + ' 🪙');
     setTimeout(resetRound, 1100);
   }
-  $('catchBtn').addEventListener('click', awardCatch);
 
   function resetRound() {
     obj = null; state = 'ready'; skipFlight = false; $('skipFlightBtn').hidden = true; $('catchBtn').hidden = true;
@@ -441,7 +481,6 @@
     e.preventDefault();
     try { throwButton.setPointerCapture(e.pointerId); } catch (err) {}
     if (state === 'ready') startCharge();
-    else if (state === 'falling') awardCatch();
   });
   throwButton.addEventListener('pointerup', e => { e.preventDefault(); releaseCharge(); });
   throwButton.addEventListener('pointercancel', releaseCharge);
@@ -451,9 +490,9 @@
     if (e.detail === 0 && state === 'ready') { power = 100; throwObject(); }
   });
   $('game').addEventListener('contextmenu', e => e.preventDefault());
-  $('game').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); else if (state === 'falling') awardCatch(); });
+  $('game').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); });
   $('game').addEventListener('pointerup', releaseCharge);
-  window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && state === 'ready') startCharge(); else if (state === 'falling') awardCatch(); } });
+  window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && state === 'ready') startCharge();  } });
   window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); releaseCharge(); } });
 
   function update(dt) {
@@ -475,18 +514,12 @@
       const h = Math.max(0, (ground - 180 - obj.y) / 12);
       obj.maxY = Math.max(obj.maxY, h * 12);
       $('height').textContent = (obj.maxY / 12).toFixed(1) + ' m';
-      if (obj.vy > 0 && state === 'flying') { state = 'falling'; $('status').textContent = 'Kamera folgt dem Gegenstand!'; sfx('fall'); }
+      if (obj.vy > 0 && state === 'flying') { state = 'falling'; $('status').textContent = '🧤 AUTOFANG AKTIV – BENJAMIN FÄNGT SELBST!'; sfx('fall'); }
       const catchY = ground - getUpgradeEffect('catch') - getUpgradeEffect('spring');
-      const catchWindow = Math.max(28, 74 - (save.upgrades.catch || 0) * 6 - (save.upgrades.spring || 0) * 2);
-      if (state === 'falling' && obj.y >= catchY - catchWindow) {
-        $('catchBtn').hidden = false;
-        $('status').textContent = '🧤 JETZT IM RICHTIGEN MOMENT FANGEN!';
-      }
-      if (state === 'falling' && obj.y > catchY + catchWindow) {
-        state = 'missed'; $('catchBtn').hidden = true;
-        $('status').textContent = 'Verpasst! Kein Fang, keine Münzen.';
-        toast('Zu spät! Versuch es beim nächsten Wurf erneut.');
-        setTimeout(resetRound, 1200);
+      // Autofang: Benjamin catches at the exact catch line, independent of input or frame speed.
+      if (state === 'falling' && obj.y >= catchY) {
+        obj.y = catchY;
+        awardCatch();
       }
     }
     particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--; });
@@ -501,7 +534,7 @@
   }
 
   renderShop(); renderUpgrades(); renderWorlds(); updateStats();
-  if (safeStorageGet('benjaminHighwurf_v2')) { const badge = $('saveStatus'); if (badge) badge.textContent = '💾 Spielstand geladen'; }
+  if (safeStorageGet('benjaminHighwurf_v2')) { const badge = $('saveStatus'); if (badge) badge.textContent = safeStorageGet('benjamin_reset_version') === '4' ? '✅ Einmal-Reset gespeichert · Fortschritt lokal gesichert' : '💾 Spielstand geladen'; }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)); });
   window.addEventListener('beforeunload', () => safeStorageSet('benjaminHighwurf_v2', JSON.stringify(save)));
   requestAnimationFrame(loop);
