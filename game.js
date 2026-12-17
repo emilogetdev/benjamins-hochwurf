@@ -69,7 +69,7 @@
     if (s) save = { ...save, ...s, upgrades: { ...save.upgrades, ...(s.upgrades || {}) }, ownedWorlds: Array.isArray(s.ownedWorlds) ? s.ownedWorlds : ['school'] };
   } catch (e) {}
 
-  let state = 'ready', power = 0, charging = false, obj = null, throwAnim = 0;
+  let state = 'ready', power = 0, charging = false, obj = null, throwAnim = 0, skipFlight = false;
   let particles = [], last = 0, cameraY = 0, critFlash = 0, audioCtx = null;
   const ground = 415;
 
@@ -383,7 +383,7 @@
     const itemFlightBonus = 1 + Math.min(1.5, Math.log10(it.price + 1) * 0.32);
     const baseVy = -(5 + force * 13) * powerMul * getUpgradeEffect('height') * itemFlightBonus;
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price, itemId: it.id };
-    state = 'flying'; throwAnim = 0.35; power = 0; charging = false;
+    state = 'flying'; throwAnim = 0.35; power = 0; charging = false; skipFlight = false;\n    $('skipFlightBtn').hidden = false; $('skipFlightBtn').textContent = '⏩ FLUG ÜBERSPRINGEN';
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
     $('status').textContent = isCrit ? '🍀 Glückstreffer!' : 'Gegenstand fliegt!';
     $('throwBtn').textContent = 'WIRD GEWORFEN';
@@ -398,7 +398,7 @@
     updateStats();
   }
 
-  function startCharge() { if (state === 'ready') charging = true; }
+  $('skipFlightBtn').addEventListener('click', () => {\n    if (state !== 'flying' && state !== 'falling') return;\n    skipFlight = true;\n    $('skipFlightBtn').textContent = '⏩ WIRD ÜBERSPRUNGEN …';\n    $('status').textContent = 'Flug wird beschleunigt …';\n  });\n\n  function startCharge() { if (state === 'ready') charging = true; }
   function releaseCharge() { if (charging && state === 'ready') { charging = false; throwObject(); } }
 
   const throwButton = $('throwBtn');
