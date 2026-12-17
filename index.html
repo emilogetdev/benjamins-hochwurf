@@ -106,10 +106,12 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
         <button class="tab active" data-tab="shop">🛒 Shop</button>
         <button class="tab" data-tab="upgrades">⚡ Upgrades</button>
         <button class="tab" data-tab="worlds">🌍 Welten</button>
+        <button class="tab" data-tab="device">📱 Geräte-Info</button>
       </div>
       <div id="shopPanel"><h2>🛒 Gegenstands-Shop</h2><div id="shop"></div></div>
       <div id="upgradesPanel" style="display:none"><h2>⚡ Benjamin-Upgrades</h2><div id="upgrades"></div></div>
       <div id="worldsPanel" style="display:none"><h2>🌍 Welten-Auswahl</h2><div id="worlds"></div></div>
+      <div id="devicePanel" style="display:none"><h2>📱 Geräte-Info</h2><div id="deviceDetails">Gerät wird erkannt …</div></div>
     </aside>
   </div>
   <div class="footer"><span id="saveStatus">💾 Lokal gespeichert</span> · Autofang aktiv · Reset Version 4 gespeichert</div>
@@ -166,14 +168,14 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
 (() => {
   const marker = 'benjamin_reset_version';
   try {
-    if (localStorage.getItem(marker) !== '4') {
+    if (localStorage.getItem(marker) !== '5') {
       const keys = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
         if (key && key !== marker && (/^benjamin/i.test(key) || /challenge/i.test(key))) keys.push(key);
       }
       keys.forEach(key => localStorage.removeItem(key));
-      localStorage.setItem(marker, '4');
+      localStorage.setItem(marker, '5');
     }
   } catch (error) {
     window.__benjaminStorageError = true;
@@ -182,6 +184,7 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
 </script>
 <script src="game.js?v=4.0"></script>
 <script src="challenge-mode.js?v=2"></script>
-<script src="roblox-upgrade.js?v=5"></script>
+<script src="roblox-upgrade.js?v=6"></script>
+<script src="device-info.js?v=1"></script>
 </body>
 </html>
