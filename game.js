@@ -104,21 +104,41 @@
     } catch(e) {}
   }
   const introNotes=[392,494,587,494,440,523,659,523,392,494,587,784,659,587,494,440];
-  function startIntroMusic() {
-    const ac=getAudio(); if(!ac || musicTimer) return;
-    musicStep=0; musicGain=ac.createGain();musicGain.gain.value=.0001;musicGain.connect(ac.destination);
-    musicGain.gain.setTargetAtTime(.055,ac.currentTime,.25);
-    const playNote=()=>{
-      if(!audioCtx || !musicGain) return;
-      const n=introNotes[musicStep%introNotes.length], now=audioCtx.currentTime;
-      const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
-      osc.type='sine';osc.frequency.value=n;g.gain.setValueAtTime(.0001,now);
-      g.gain.linearRampToValueAtTime(.42,now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+.30);
-      osc.connect(g);g.connect(musicGain);osc.start(now);osc.stop(now+.32);
-      if(musicStep%4===0) tone(n/2,.36,'triangle',.012);
-      musicStep++;
-    };
-    playNote();musicTimer=window.setInterval(playNote,300);
+  async function startIntroMusic() {
+    const ac=getAudio();
+    if(!ac || musicTimer) return;
+    try {
+      if (ac.state !== 'running') await ac.resume();
+      if (ac.state !== 'running') throw new Error('AudioContext is not running');
+      musicStep=0;
+      musicGain=ac.createGain();
+      musicGain.gain.setValueAtTime(0.0001,ac.currentTime);
+      musicGain.gain.linearRampToValueAtTime(0.16,ac.currentTime+0.35);
+      musicGain.connect(ac.destination);
+      const playNote=()=>{
+        if(!audioCtx || !musicGain || audioCtx.state!=='running') return;
+        const n=introNotes[musicStep%introNotes.length], now=audioCtx.currentTime;
+        const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+        osc.type='triangle';osc.frequency.setValueAtTime(n,now);
+        g.gain.setValueAtTime(0.0001,now);
+        g.gain.linearRampToValueAtTime(0.34,now+0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001,now+0.27);
+        osc.connect(g);g.connect(musicGain);osc.start(now);osc.stop(now+0.29);
+        if(musicStep%4===0) {
+          const bass=ac.createOscillator(), bg=ac.createGain();
+          bass.type='sine';bass.frequency.value=n/2;
+          bg.gain.setValueAtTime(0.0001,now);
+          bg.gain.linearRampToValueAtTime(0.22,now+0.03);
+          bg.gain.exponentialRampToValueAtTime(0.0001,now+0.34);
+          bass.connect(bg);bg.connect(musicGain);bass.start(now);bass.stop(now+0.36);
+        }
+        musicStep++;
+      };
+      playNote();
+      musicTimer=window.setInterval(playNote,300);
+    } catch (error) {
+      console.warn('Intro-Musik konnte nicht gestartet werden:',error);
+    }
   }
   function stopIntroMusic() {
     if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
@@ -512,10 +532,10 @@ function drawBackground(c, w, h, groundY) {
   function enterGame() { if (window.benjaminIntroMusic) window.benjaminIntroMusic.stop(); $('intro').style.display = 'none'; introPlaying = false; $('updateOverlay').style.display = 'flex'; }
   $('skipIntro').onclick = () => enterGame();
   $('closeUpdate').onclick = () => { $('updateOverlay').style.display = 'none'; };
-  $('introStart').onclick = () => {
+  $('introStart').onclick = async () => {
     if (introPlaying) return;
-    try { startIntroMusic(); } catch (e) {}
-    introPlaying = true; introStart = performance.now();
+    introPlaying = true;
+    await startIntroMusic(); introStart = performance.now();
     $('introStart').disabled = true; $('introStart').textContent = 'Läuft …';
   };
 })();
