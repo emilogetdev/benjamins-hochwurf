@@ -97,7 +97,7 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
           <div class="powerLabel"><b>Wurfkraft</b><span id="powerText">0%</span></div>
           <div class="powerTrack"><div class="powerFill" id="powerFill"></div></div>
         </div>
-        <div class="actionButtons"><button class="action" id="throwBtn">HALTEN = AUFLADEN</button><button class="secondary" id="skipFlightBtn" type="button" hidden>⏩ FLUG ÜBERSPRINGEN</button></div>
+        <div class="actionButtons"><button class="action" id="throwBtn">HALTEN = AUFLADEN</button><button class="action" id="catchBtn" type="button" hidden>🧤 JETZT FANGEN!</button><button class="secondary" id="skipFlightBtn" type="button" hidden>⏩ FLUG BESCHLEUNIGEN</button></div>
         <div class="hint">Maus / Touch halten und loslassen · Leertaste · Benjamin fängt automatisch</div>
       </div>
     </section>
@@ -130,13 +130,14 @@ button,.tab,.buy,.upBuy,.action{touch-action:none; -webkit-tap-highlight-color:t
 <div class="updateOverlay" id="updateOverlay" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
   <div class="updateBox">
     <div class="updateTag">🆕 NEUES UPDATE</div>
-    <h2 id="updateTitle">Update-Log · Version 1.3</h2>
+    <h2 id="updateTitle">Update-Log · Version 2.0</h2>
     <p>Willkommen zurück! Das ist neu im Hochwerf-Simulator:</p>
     <ul>
-      <li>🧱 Neuer Roblox-inspirierter Look mit blockigen Menüs und kräftigen Farben.</li>
-      <li>🎬 Überarbeitetes Story-Intro: vollständig ansehen, kein Überspringen.</li>
-      <li>↻ Neuer Reset: Spielstand nach Bestätigung komplett zurücksetzen.</li>
-      <li>🎯 Missionen, Upgrades und Spielsystem bleiben Teil des neuen Erlebnisses.</li>
+      <li>🧱 Komplett überarbeitete Roblox-inspirierte Oberfläche mit klarer Navigation.</li>
+      <li>🎬 Neues Intro-Layout mit Story-Szene und Skip-Option.</li>
+      <li>🧤 Neuer Fang-Modus: Gegenstände müssen im richtigen Moment aktiv gefangen werden.</li>
+      <li>🏆 Anspruchsvolleres Balancing und überarbeitete Belohnungen.</li>
+      <li>↻ Einmaliger Pflicht-Reset für alte Spielstände, damit Version 2.0 sauber startet.</li>
     </ul>
     <button class="action" id="closeUpdate">LOS GEHT'S!</button>
   </div>
