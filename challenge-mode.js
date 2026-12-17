@@ -94,15 +94,5 @@
     }
     if (!/Gefangen!/.test(toast.textContent)) toast.dataset.challengeHandled = '';
   }).observe(toast, { childList:true, characterData:true, subtree:true });
-  // Apply challenge rewards safely to the main game's existing coin save.
-  window.addEventListener('benjamin-challenge-reward', e => {
-    const mainKey = 'benjaminHighwurf_v2';
-    try {
-      const s = JSON.parse(localStorage.getItem(mainKey) || 'null');
-      if (s) { s.coins = (Number(s.coins) || 0) + e.detail.coins; localStorage.setItem(mainKey, JSON.stringify(s)); }
-    } catch {}
-    const coins = $('coins');
-    if (coins) coins.textContent = String((Number(coins.textContent.replace(/[^0-9]/g,'')) || 0) + e.detail.coins);
-  });
   render();
 })();
