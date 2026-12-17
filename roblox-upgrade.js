@@ -32,29 +32,45 @@
     .itemCard,.upCard,.challengeCard{background:linear-gradient(#fff,#e9edf0);border:1px solid #c5cdd3;border-radius:6px;padding:12px;box-shadow:0 3px 0 #b5c0c8}
     .buy,.upBuy{background:linear-gradient(#22b8ff,#0878cf);color:#fff;border:2px solid #fff;border-radius:5px;box-shadow:0 3px 0 #07518a;font-weight:900}
     .buy.owned,.upBuy.maxed{background:linear-gradient(#25cf78,#07964c);box-shadow:0 3px 0 #086535}
-    .intro{overflow-y:auto;align-items:center;background:radial-gradient(ellipse at 50% 12%,#b9eaff 0,#438bb8 38%,#14283d 100%);padding:clamp(12px,3vw,30px)}
-    .introBox{width:min(900px,100%);padding:0;overflow:hidden;border:4px solid #fff;border-radius:12px;background:#202a35;box-shadow:0 9px 0 #0b1118,0 28px 70px #0009}
-    .introHero{position:relative;overflow:hidden;text-align:center;padding:clamp(25px,6vw,58px) 18px 30px;background:linear-gradient(145deg,#202a35 0%,#31475a 55%,#176a9b 100%)}
-    .heroEyebrow{font-size:11px;letter-spacing:3px;font-weight:1000;color:#b8dff5}
+    .intro{overflow-y:auto;align-items:center;background:radial-gradient(ellipse at 18% 15%,#26b8ff 0,#174d75 34%,#081421 78%);padding:clamp(12px,3vw,30px)}
+    .introBox{width:min(980px,100%);padding:0;overflow:hidden;border:3px solid #dff5ff;border-radius:14px;background:#111c28;box-shadow:0 10px 0 #07101a,0 30px 80px #000b}
+    .introHero{position:relative;display:grid;grid-template-columns:190px 1fr;grid-template-areas:"eyebrow eyebrow" "character title" "character lead" "blocks blocks";align-items:center;gap:8px 18px;text-align:left;padding:clamp(24px,5vw,48px) clamp(18px,4vw,40px) 25px;background:linear-gradient(130deg,#142334 0%,#1d4563 55%,#087db4 100%);isolation:isolate}
+    .introHero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:linear-gradient(30deg,transparent 48%,#b5eaff 49%,transparent 50%),linear-gradient(120deg,transparent 48%,#b5eaff 49%,transparent 50%);background-size:46px 46px}
+    .heroEyebrow{grid-area:eyebrow;font-size:11px;letter-spacing:3px;font-weight:1000;color:#b8dff5;text-align:center}
     .heroEyebrow span{color:#ffd45a;margin:0 6px}
-    .heroLogo{font-size:clamp(48px,9vw,82px);filter:drop-shadow(0 7px 0 #1118);margin:12px 0 2px}
-    .heroTitle{font-size:clamp(36px,8vw,72px);line-height:.9;letter-spacing:-2px;font-weight:1000;color:#fff;text-shadow:0 5px 0 #10202e,0 10px 20px #0007}
+    .heroCharacter{grid-area:character;position:relative;width:150px;height:174px;margin:8px auto 0;filter:drop-shadow(0 10px 5px #06111b88)}
+    .heroCharacter span{position:absolute;display:block}
+    .hc-shadow{left:13px;bottom:2px;width:124px;height:14px;border-radius:50%;background:#071521aa}
+    .hc-leg{top:105px;width:34px;height:51px;background:linear-gradient(90deg,#1d3550,#395a7c);border:3px solid #eaf8ff;border-radius:4px;box-shadow:0 5px 0 #0b1c2b}
+    .hc-leg-left{left:38px}.hc-leg-right{right:38px}
+    .hc-shoe{top:148px;width:43px;height:21px;background:linear-gradient(#46caff,#0787c5);border:3px solid #fff;border-radius:5px 8px 4px 4px;box-shadow:0 4px 0 #075079}
+    .hc-shoe-left{left:29px}.hc-shoe-right{right:29px}
+    .hc-body{left:35px;top:61px;width:80px;height:60px;background:linear-gradient(135deg,#ff9b37,#ed5d18);border:3px solid #fff;border-radius:8px;box-shadow:0 5px 0 #913c12}
+    .hc-body i{position:absolute;left:34px;top:7px;width:5px;height:43px;background:#ffe4a8}
+    .hc-body b{position:absolute;left:22px;bottom:7px;width:30px;height:12px;background:#c64c12;border-radius:3px}
+    .hc-arm{top:68px;width:20px;height:52px;background:#ff8a2c;border:3px solid #fff;border-radius:6px;box-shadow:0 4px 0 #a74413}
+    .hc-arm-left{left:18px;transform:rotate(12deg)}.hc-arm-right{right:18px;transform:rotate(-12deg)}
+    .hc-head{left:48px;top:8px;width:55px;height:54px;background:#f0bf94;border:3px solid #fff;border-radius:8px;box-shadow:0 4px 0 #9c6847}
+    .hc-eye{position:absolute;top:22px;width:5px;height:7px;background:#18232d;border-radius:2px}
+    .hc-eye-left{left:13px}.hc-eye-right{right:13px}
+    .hc-smile{position:absolute;left:19px;top:34px;width:14px;height:7px;border-bottom:3px solid #914b38;border-radius:0 0 12px 12px}
+    .hc-hair{left:42px;top:1px;width:68px;height:25px;background:#30241e;clip-path:polygon(0 100%,0 35%,18% 0,37% 30%,60% 0,80% 30%,100% 10%,100% 100%,82% 72%,65% 100%,44% 72%,20% 100%);z-index:2}
+    .heroTitle{grid-area:title;font-size:clamp(36px,7vw,72px);line-height:.91;letter-spacing:-2px;font-weight:1000;color:#fff;text-shadow:0 5px 0 #10202e,0 10px 20px #0007}
     .heroTitle span{color:#ffd45a}
-    .heroLead{font-size:clamp(15px,2.5vw,21px);font-weight:800;color:#e5f5ff;margin:17px 0 4px}
-    .heroBlocks{display:flex;justify-content:center;align-items:end;gap:8px;height:50px;margin-top:20px}
-    .heroBlocks i{display:block;width:clamp(22px,5vw,38px);height:30px;background:linear-gradient(135deg,#62c7ff,#0878cf);border:3px solid #fff;box-shadow:0 5px 0 #0a426b}
-    .heroBlocks i:nth-child(2n){height:44px;background:linear-gradient(135deg,#ffe27b,#e5a900);box-shadow:0 5px 0 #8e6100}
-    .heroBlocks i:nth-child(3n){height:23px;background:linear-gradient(135deg,#5de59a,#07964c);box-shadow:0 5px 0 #075c32}
-    .heroInfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:16px;background:#f0f4f7}
-    .heroInfo>div{background:#fff;border:2px solid #d5e0e8;border-radius:7px;padding:12px;box-shadow:0 3px 0 #c0ccd5}
+    .heroLead{grid-area:lead;font-size:clamp(15px,2.5vw,21px);font-weight:800;color:#e5f5ff;margin:0}
+    .heroBlocks{grid-area:blocks;display:flex;justify-content:center;align-items:end;gap:8px;height:38px;margin-top:8px}
+    .heroBlocks i{display:block;width:clamp(22px,5vw,38px);height:22px;background:linear-gradient(135deg,#62c7ff,#0878cf);border:2px solid #fff;box-shadow:0 4px 0 #0a426b}
+    .heroBlocks i:nth-child(2n){height:34px;background:linear-gradient(135deg,#ffe27b,#e5a900);box-shadow:0 4px 0 #8e6100}
+    .heroBlocks i:nth-child(3n){height:17px;background:linear-gradient(135deg,#5de59a,#07964c);box-shadow:0 4px 0 #075c32}
+    .heroInfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:18px;background:#eef4f7}
+    .heroInfo>div{background:#fff;border:2px solid #d5e0e8;border-radius:7px;padding:13px;box-shadow:0 4px 0 #c0ccd5}
     .heroInfo b{display:block;font-size:12px;color:#243746}
     .heroInfo small{display:block;color:#637687;line-height:1.4;margin-top:5px;font-size:11px}
     #introCanvas{display:none!important}
-    .introButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px;background:#f0f4f7}
-    .introButtons button{min-height:50px}
-    #introStart{grid-column:1/-1;font-size:17px;padding:16px}
-    .introButtons .resetProgress{grid-column:1/-1;margin:0}
-    .heroFootnote{text-align:center!important;color:#6b7d8d!important;font-size:11px!important;padding:0 12px 16px!important;margin:12px 0 0!important;background:#f0f4f7}
+    .introButtons{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px;background:#eef4f7}
+    .introButtons button{min-height:52px}
+    #introStart{grid-column:1/-1;font-size:18px;padding:17px;background:linear-gradient(#22c5ff,#0878cf);box-shadow:0 5px 0 #07518a}
+    .heroFootnote{text-align:center!important;color:#6b7d8d!important;font-size:11px!important;padding:0 12px 17px!important;margin:12px 0 0!important;background:#eef4f7}
     .updateOverlay{backdrop-filter:blur(8px);overflow-y:auto}
     .updateBox{width:min(600px,100%);padding:clamp(18px,3vw,28px);border:4px solid #fff;border-radius:8px;background:linear-gradient(#fff,#e8edf1);box-shadow:0 8px 0 #536575,0 22px 50px #0008}
     .updateBox h2{font-size:clamp(22px,4vw,30px);color:#1e2831}
@@ -65,31 +81,9 @@
     .footer button{margin-top:10px}
     .toast{z-index:60}
     @media(max-width:850px){.layout{grid-template-columns:1fr}.sidePanel{max-height:none;overflow:visible}.tabs{position:relative}.app{padding:10px 10px 36px}}
-    @media(max-width:560px){header{padding:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:8px 5px;font-size:12px}.controls{grid-template-columns:1fr}.actionButtons{display:grid;grid-template-columns:1fr}.actionButtons button{width:100%;min-width:0}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.heroInfo{grid-template-columns:1fr}.heroInfo>div{display:flex;gap:9px;align-items:center}.heroInfo small{margin-top:0}.introButtons{grid-template-columns:1fr}.introButtons #introStart,.introButtons .resetProgress{grid-column:auto}}
+    @media(max-width:560px){header{padding:12px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:8px 5px;font-size:12px}.controls{grid-template-columns:1fr}.actionButtons{display:grid;grid-template-columns:1fr}.actionButtons button{width:100%;min-width:0}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.heroInfo{grid-template-columns:1fr}.heroInfo>div{display:flex;gap:9px;align-items:center}.heroInfo small{margin-top:0}.introButtons{grid-template-columns:1fr}.introButtons #introStart{grid-column:auto}}
   `;
   document.head.appendChild(css);
-
-  const reset = () => {
-    const marker = 'benjamin_reset_version';
-    try {
-      const keys = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key !== marker && (/^benjamin/i.test(key) || /challenge/i.test(key))) keys.push(key);
-      }
-      keys.forEach(key => localStorage.removeItem(key));
-      localStorage.setItem(marker, '3');
-      if (localStorage.getItem('benjaminHighwurf_v2') !== null || localStorage.getItem('benjaminChallenge_v1') !== null) throw new Error('Storage reset failed');
-      location.reload();
-    } catch (error) {
-      alert('Der Browser blockiert den Spielspeicher. Öffne die Seite in Chrome und erlaube Website-Daten.');
-    }
-  };
-  const resetNow = $('resetProgressNow');
-  const resetFooter = $('resetProgressFooter');
-  [resetNow, resetFooter].filter(Boolean).forEach(button => button.addEventListener('click', () => {
-    if (confirm('Spielstand wirklich komplett zurücksetzen? Münzen, Upgrades, Welten und Missionen werden gelöscht.')) reset();
-  }));
 
   const skip = $('skipIntro');
   if (skip) skip.textContent = 'DIREKT ZUR ARENA';
