@@ -264,7 +264,7 @@
     ctx.textAlign = 'center'; ctx.font = 'bold 18px system-ui'; ctx.fillStyle = '#17334c';
     if (state === 'ready') ctx.fillText('HALTE DIE TASTE, UM KRAFT AUFZULADEN!', 400, 45);
     if (state === 'flying') ctx.fillText(obj && obj.isCrit ? '🍀 GLÜCKSTREFFER! NOCH HÖHER!' : 'ER FLIEGT NACH OBEN!', 400, 45);
-    if (state === 'falling') ctx.fillText('ER KOMMT ZURÜCK!', 400, 45);
+    if (state === 'falling') ctx.fillText('ER KOMMT ZURÜCK — FANG IHN!', 400, 45);
     if (state === 'caught') { ctx.fillStyle = '#14764e'; ctx.font = 'bold 24px system-ui'; ctx.fillText('GEFANGEN! + MÜNZEN', 400, 48); }
   }
 
@@ -384,7 +384,7 @@
     const baseVy = -(5 + force * 13) * powerMul * getUpgradeEffect('height') * itemFlightBonus;
     obj = { x: 400, y: ground - 180, vx: (Math.random() - 0.5) * 1.5, vy: isCrit ? baseVy * 1.35 : baseVy, angle: 0, maxY: 0, isCrit, itemPrice: it.price, itemId: it.id };
     state = 'flying'; throwAnim = 0.35; power = 0; charging = false; skipFlight = false;
-    $('skipFlightBtn').hidden = false; $('skipFlightBtn').textContent = '⏩ FLUG ÜBERSPRINGEN';
+    $('catchBtn').hidden = true; $('skipFlightBtn').hidden = false; $('skipFlightBtn').textContent = '⏩ FLUG ÜBERSPRINGEN';
     $('powerFill').style.width = '0%'; $('powerText').textContent = '0%';
     $('status').textContent = isCrit ? '🍀 Glückstreffer!' : 'Gegenstand fliegt!';
     $('throwBtn').textContent = 'WIRD GEWORFEN';
@@ -392,8 +392,33 @@
     updateStats();
   }
 
+  function awardCatch() {
+    if (!obj || state !== 'falling') return;
+    const catchY = ground - getUpgradeEffect('catch') - getUpgradeEffect('spring');
+    const catchWindow = Math.max(28, 74 - (save.upgrades.catch || 0) * 6 - (save.upgrades.spring || 0) * 2);
+    if (obj.y < catchY - catchWindow) { toast('Warte, bis der Gegenstand im Fangbereich ist!'); return; }
+    if (obj.y > catchY + catchWindow) { toast('Zu spät! Der Gegenstand ist vorbei.'); return; }
+    obj.y = catchY; state = 'caught'; $('catchBtn').hidden = true;
+    $('status').textContent = 'Perfekter Fang!';
+    const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
+    let gained = Math.max(3, Math.floor(obj.maxY / 48) + 3);
+    const itemValueBonus = 1 + Math.log10((obj.itemPrice || 0) + 1) * 1.15;
+    gained = Math.floor(gained * coinMul * itemValueBonus);
+    if (obj.isCrit) gained = Math.floor(gained * 1.5);
+    save.coins += gained;
+    save.best = Math.max(save.best, obj.maxY / 12);
+    persist(); sfx('catch');
+    for (let i = 0; i < 18; i++) {
+      particles.push({ x: 400, y: ground - 125, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 5, life: 28,
+        color: obj.isCrit ? ['#ffe36e', '#ff9f43', '#65e6a3'][i % 3] : ['#ffe36e', '#ffffff', '#65e6a3'][i % 3] });
+    }
+    toast('Perfekt gefangen! +' + gained + ' 🪙');
+    setTimeout(resetRound, 1100);
+  }
+  $('catchBtn').addEventListener('click', awardCatch);
+
   function resetRound() {
-    obj = null; state = 'ready'; skipFlight = false; $('skipFlightBtn').hidden = true;
+    obj = null; state = 'ready'; skipFlight = false; $('skipFlightBtn').hidden = true; $('catchBtn').hidden = true;
     $('status').textContent = 'Bereit zum Werfen';
     $('throwBtn').textContent = 'HALTEN = AUFLADEN';
     updateStats();
@@ -416,7 +441,7 @@
     e.preventDefault();
     try { throwButton.setPointerCapture(e.pointerId); } catch (err) {}
     if (state === 'ready') startCharge();
-    else if (state === 'falling') toast('Benjamin fängt automatisch!');
+    else if (state === 'falling') awardCatch();
   });
   throwButton.addEventListener('pointerup', e => { e.preventDefault(); releaseCharge(); });
   throwButton.addEventListener('pointercancel', releaseCharge);
@@ -426,9 +451,9 @@
     if (e.detail === 0 && state === 'ready') { power = 100; throwObject(); }
   });
   $('game').addEventListener('contextmenu', e => e.preventDefault());
-  $('game').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); else if (state === 'falling') toast('Benjamin fängt automatisch!'); });
+  $('game').addEventListener('pointerdown', e => { e.preventDefault(); if (state === 'ready') startCharge(); else if (state === 'falling') awardCatch(); });
   $('game').addEventListener('pointerup', releaseCharge);
-  window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && state === 'ready') startCharge(); } });
+  window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && state === 'ready') startCharge(); else if (state === 'falling') awardCatch(); } });
   window.addEventListener('keyup', e => { if (e.code === 'Space') { e.preventDefault(); releaseCharge(); } });
 
   function update(dt) {
@@ -442,7 +467,7 @@
     if (throwAnim > 0) throwAnim = Math.max(0, throwAnim - dt / 1000);
     if (obj && (state === 'flying' || state === 'falling')) {
       // Beim Fallen wirkt staerkere Schwerkraft; die Aufstiegsphase bleibt unveraendert.
-      const flightDt = dt * (skipFlight ? 28 : 1);
+      const flightDt = dt * (skipFlight ? 3 : 1);
       obj.vy += (state === 'falling' ? 0.028 : 0.012) * flightDt;
       obj.y += obj.vy * (flightDt / 16.67);
       obj.x += obj.vx * (flightDt / 16.67);
@@ -452,23 +477,16 @@
       $('height').textContent = (obj.maxY / 12).toFixed(1) + ' m';
       if (obj.vy > 0 && state === 'flying') { state = 'falling'; $('status').textContent = 'Kamera folgt dem Gegenstand!'; sfx('fall'); }
       const catchY = ground - getUpgradeEffect('catch') - getUpgradeEffect('spring');
-      if (obj.y >= catchY && state === 'falling') {
-        obj.y = catchY; state = 'caught'; $('status').textContent = 'Automatisch gefangen!';
-        const coinMul = getUpgradeEffect('coins') * getUpgradeEffect('bonus') * getUpgradeEffect('magnet');
-        let gained = Math.max(3, Math.floor(obj.maxY / 42) + 5);
-        // Auszahlung richtet sich nach dem Item, das tatsaechlich geworfen wurde.
-        const itemValueBonus = 1 + Math.log10((obj.itemPrice || 0) + 1) * 3;
-        gained = Math.floor(gained * coinMul * itemValueBonus);
-        if (obj.isCrit) gained = Math.floor(gained * 1.5);
-        save.coins += gained;
-        save.best = Math.max(save.best, obj.maxY / 12);
-        persist(); sfx('catch');
-        for (let i = 0; i < 16; i++) {
-          particles.push({ x: 400, y: ground - 125, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 5, life: 28,
-            color: obj.isCrit ? ['#ffe36e', '#ff9f43', '#65e6a3'][i % 3] : ['#ffe36e', '#ffffff', '#65e6a3'][i % 3] });
-        }
-        toast(`Gefangen! +${gained} 🪙`);
-        setTimeout(resetRound, 1100);
+      const catchWindow = Math.max(28, 74 - (save.upgrades.catch || 0) * 6 - (save.upgrades.spring || 0) * 2);
+      if (state === 'falling' && obj.y >= catchY - catchWindow) {
+        $('catchBtn').hidden = false;
+        $('status').textContent = '🧤 JETZT IM RICHTIGEN MOMENT FANGEN!';
+      }
+      if (state === 'falling' && obj.y > catchY + catchWindow) {
+        state = 'missed'; $('catchBtn').hidden = true;
+        $('status').textContent = 'Verpasst! Kein Fang, keine Münzen.';
+        toast('Zu spät! Versuch es beim nächsten Wurf erneut.');
+        setTimeout(resetRound, 1200);
       }
     }
     particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--; });
